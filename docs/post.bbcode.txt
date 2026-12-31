@@ -1,76 +1,86 @@
-[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/banner.png[/img]
+Rogue PadCam is a third-person camera for Rogue Trader that you control entirely with the gamepad. One click of the right stick puts you behind your character, with its own settings menu, wall collision and automatic return after combat. It started from [url=https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1331][b]WrathCam[/b][/url], a mod for Wrath of the Righteous.
 
-[size=5][b]Rogue PadCam[/b][/size]
-[i]A third-person camera for Warhammer 40,000: Rogue Trader, made for the gamepad[/i][/center]
+[size=4][b]📖 Description[/b][/size]
+The code is on [url=https://github.com/cfernande1408/rogue-padcam][b]GitHub[/b][/url], along with [url=https://github.com/cfernande1408/rogue-padcam/releases][b]every release[/b][/url]. I play on a ROG Ally, so nothing here needs a keyboard, a WASD mod or ToyBox.
 
-Click the right stick to drop behind your character, and click it again to go back to the isometric view. No keyboard, no WASD mod and no ToyBox needed: I play on a ROG Ally, so everything works from the controller.
-
+[size=4][b]🎥 One-Click Third Person[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/shrine.jpg[/img][/center]
+Click [b]R3[/b] to drop behind your character and look around with the right stick. The left stick moves you relative to where you are looking.
 
-[size=4][b]🎥 One-click third person[/b][/size]
-A quick click on [b]R3[/b] switches views. The camera sits behind your character, moves in when there is a wall behind you, and lets you look around with the right stick. The left stick moves your character relative to where you are looking.
+[b]IMPORTANT:[/b] while exploring, [b]R3[/b] replaces the game's own rotate / pan toggle. In combat it works as usual, and you can move the mod to another button in the menu.
 
+Click again whenever you want the isometric view back. It returns exactly as the game left it.
+
+[size=4][b]🏃 Follow While Walking[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/confessor.jpg[/img][/center]
+Turn on [b]Follow while walking[/b] and the camera swings behind you as you move, so you can explore almost without touching the right stick. It is off by default, and you choose how fast it turns.
 
-[size=4][b]🔍 Your zoom stays yours[/b][/size]
-The mod uses its own camera distance and never changes the game's zoom. Dialogues, cutscenes, maps and combat keep the original camera, and third person comes back on its own when they end.
+[size=4][b]⚔️ Combat, Dialogues & Cutscenes[/b][/size]
+The mod steps aside for combat, dialogues, cutscenes and maps, so you see them as the game intends. When they end, third person comes back on its own. If you would rather stay isometric after a fight, turn off [b]Return after combat[/b].
 
-[size=4][b]🎮 Menu made for the stick[/b][/size]
-Hold [b]R3[/b] to open the settings and change them in real time with the right stick: distance, height, shoulder offset, field of view, speeds, inverted axes, deadzone, smoothing and text size. The menu is in English and Spanish.
-
+[size=4][b]🎨 Camera Settings[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/altar.jpg[/img][/center]
+Set the distance, shoulder height, side offset, starting angle and field of view to get anything from a tight over-the-shoulder shot to a high, wide one. You can also change distance at any time by holding [b]R3[/b] and pushing the stick up or down.
 
-[size=4][b]🚶 Follow while walking[/b][/size]
-Optional: the camera turns with you as you walk, so you barely need the right stick.
+[size=4][b]⚙️ Gamepad Menu[/b][/size]
+Hold [b]R3[/b] to open a menu made for the right stick, and watch every change happen live. It also covers stick speed, inverted axes, deadzone, response curve, smoothing and text size. Available in English and Spanish.
 
-[size=4][b]🏛️ Solid walls[/b][/size]
-Scenery close to the camera no longer dissolves.
+[size=4][b]📏 Your Zoom Stays Yours[/b][/size]
+The camera keeps its own distance and never edits the game's zoom or its limits. Leaving third person puts your usual zoom back where it was.
 
-[size=4][b]🕹️ Controls[/b][/size]
+[size=4][b]🏛️ Wall Collision & Solid Walls[/b][/size]
+The camera moves in when there is a wall behind you, and ignores your companions. Scenery close to the camera no longer dissolves either. Both can be turned off.
+
+[size=4][b]🐛 Bug Fixes[/b][/size]
+See the [b]Changelogs[/b] tab for everything that changed in each version.
+
+[size=4][b]🎮 Controls & Keybindings[/b][/size]
 [list]
-[*][b]Click R3:[/b] switch view
-[*][b]Right stick:[/b] look around
-[*][b]Hold R3 + up / down:[/b] camera distance
-[*][b]Hold R3 + left / right:[/b] centre behind the character
-[*][b]Hold R3:[/b] settings (click again to save and close)
+[*][b]Click R3:[/b] switch between isometric and third person
+[*][b]Hold R3 + right stick:[/b] up / down for distance, left / right to centre the camera behind you
+[*][b]Hold R3:[/b] open the settings menu, then click to save and close
 [/list]
-You can change the button to L3, View, RB or LB in the menu.
 
 [size=4][b]⚙️ Requirements[/b][/size]
+[b]IMPORTANT:[/b] start the game with your controller. The mod is made for controller mode only.
 [list]
-[*]Warhammer 40,000: Rogue Trader on PC, played with a controller
-[*]Nothing else: the game already includes Unity Mod Manager
+[*][b]Warhammer 40,000: Rogue Trader[/b] on PC
+[*][b]A controller[/b], or a handheld like the ROG Ally
+[*][b]Unity Mod Manager[/b], which the game already includes
 [/list]
 
 [size=4][b]📥 Installation[/b][/size]
+[b]IMPORTANT:[/b] remove any other camera mod first, or they will fight over the camera.
+
+With [b]Vortex[/b], install it, enable it and press [b]Deploy Mods[/b]. To install it by hand:
 [list=1]
-[*]Download [url=https://github.com/cfernande1408/rogue-padcam/releases]RoguePadCam-0.3.1.zip[/url]
-[*]Install it with Vortex, or unzip it into:
-[code]%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\[/code]
-[*]Start the game with your controller and click R3 while exploring
+[*][b]Download[/b] the main file and close the game.
+[*][b]Open[/b] the game's mod folder:
+[code]%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager[/code]
+[*][b]Unzip[/b] the file there, so that you get:
+[code]%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\RoguePadCam\Info.json[/code]
+[*][b]Start[/b] the game, load a save and click R3 while exploring.
 [/list]
-[b]IMPORTANT:[/b] do not use it together with another camera mod.
+[i]Note: press Ctrl+F10 to check that Rogue PadCam is active. If something failed to load, its options list the error.[/i]
 
 [size=4][b]🗑️ Uninstallation[/b][/size]
-Remove it in Vortex, or delete the [b]RoguePadCam[/b] folder.
-
-[size=4][b]⚠️ Known issues[/b][/size]
 [list]
-[*]This is an early version, so expect rough edges
-[*]Levels are built to be seen from above, so looking up shows black where there is no roof
-[*]While exploring, R3 replaces the game's rotate / pan toggle. In combat it works as usual
-[*]If the camera sits too close indoors, turn off wall collision
+[*][b]Vortex:[/b] remove the mod and press [b]Deploy Mods[/b].
+[*][b]By hand:[/b] delete this folder, which also holds your settings:
+[code]%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\RoguePadCam[/code]
 [/list]
 
-[size=4][b]💻 Source code[/b][/size]
-[url=https://github.com/cfernande1408/rogue-padcam]github.com/cfernande1408/rogue-padcam[/url] (MIT)
-
-[size=4][b]🙏 Credits[/b][/size]
+[size=4][b]⚠️ Known Issues & Solutions[/b][/size]
 [list]
-[*][url=https://github.com/SolemnScribe/ServoSkullArcaneEyeCameraControls]SolemnScribe[/url] for Servo-Skull Camera Controls, my reference for how the game's camera works
-[*]wackyphill for [url=https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1331]WrathCam[/url], where this one started
-[*]The Unity Mod Manager and Harmony teams
+[*][b]Black above the walls:[/b] levels are built to be seen from above, and many rooms have no roof.
+[*][b]Camera too close indoors:[/b] turn off [b]Wall collision[/b].
+[*][b]Pale panels overhead:[/b] set [b]Show ceilings[/b] to [b]No[/b].
 [/list]
 
-[size=4][b]💬 Feedback[/b][/size]
-Tell me what works, what doesn't and which device you play on. Screenshots help a lot!
+[size=4][b]💻 Source Code[/b][/size]
+Rogue PadCam is open source under the MIT licence.
+
+You can read it, build it or fork it on [url=https://github.com/cfernande1408/rogue-padcam][b]GitHub[/b][/url].
+
+[size=4][b]💬 Feedback & Support[/b][/size]
+This is an early version, so tell me what works, what doesn't and which device you play on. Screenshots help a lot!
