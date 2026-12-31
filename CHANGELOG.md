@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Made-up ceiling for rooms without a roof, with adjustable height. Still in testing, off by default
+- Look further up while it is on
+
 ## 0.3.1
 
 - Menu in English and Spanish

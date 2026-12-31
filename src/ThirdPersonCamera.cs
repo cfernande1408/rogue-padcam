@@ -13,6 +13,7 @@ namespace RoguePadCam
 		private const float NearClip = 0.1f;
 		private const float FarClip = 1000f;
 		private const float MinPitch = -10f;
+		private const float MinPitchCeiling = -30f; // con techo inventado merece la pena mirar arriba
 		private const float MaxPitch = 60f;
 		private const float CameraRadius = 0.25f;
 		private const float MinCollisionDistance = 0.6f;
@@ -267,6 +268,7 @@ namespace RoguePadCam
 				_calmTime = 0f;
 				_rig = instance;
 				UnitColliders.Clear();
+				FakeCeiling.Forget();
 			}
 			if (!IsActive)
 			{
@@ -325,6 +327,10 @@ namespace RoguePadCam
 			rig.rotation = rigRotation;
 			rig.position = pivot + back * _distance - rigRotation * _cameraOffset;
 			HoldLens();
+			if (s.FakeCeiling)
+			{
+				FakeCeiling.Draw(position, pivot + back * _distance);
+			}
 		}
 
 		public static void HoldLens()
@@ -370,7 +376,8 @@ namespace RoguePadCam
 			_lookX += (x - _lookX) * blend;
 			_lookY += (y - _lookY) * blend;
 			_yaw += _lookX * (s.InvertX ? -1f : 1f) * s.RotateSpeed * dt;
-			_pitch = Mathf.Clamp(_pitch - _lookY * (s.InvertY ? -1f : 1f) * s.PitchSpeed * dt, MinPitch, MaxPitch);
+			_pitch = Mathf.Clamp(_pitch - _lookY * (s.InvertY ? -1f : 1f) * s.PitchSpeed * dt,
+				s.FakeCeiling ? MinPitchCeiling : MinPitch, MaxPitch);
 
 			float speed = (position - _lastPosition).magnitude / Mathf.Max(dt, 0.001f);
 			_lastPosition = position;
