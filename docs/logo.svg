@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset="1" stop-color="#1d2027"/></linearGradient>
+<radialGradient id="l"><stop offset="0" stop-color="#e08a2c" stop-opacity=".7"/><stop offset="1" stop-color="#e08a2c" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#a8682a"/></linearGradient>
+<g id="a" fill="none" stroke="#454b56" stroke-width="5"><path d="M-70 330V150Q-70 60 0 20Q70 60 70 150V330"/><path d="M-48 330V158Q-48 88 0 56Q48 88 48 158V330M0 56V330"/><circle cy="118" r="20"/></g>
+<g id="pad"><path d="M-92 -58Q-88 -72 -70 -72H-46Q-32 -72 -30 -60M92 -58Q88 -72 70 -72H46Q32 -72 30 -60" fill="none" stroke="url(#b)" stroke-width="9" stroke-linecap="round"/>
+<path d="M-84 -58H84C118 -58 132 -20 142 34C150 76 138 98 114 98C88 98 76 50 48 50H-48C-76 50 -88 98 -114 98C-138 98 -150 76 -142 34C-132 -20 -118 -58 -84 -58Z" fill="#101217" stroke="url(#b)" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="-80" cy="-16" r="21" fill="#23262e" stroke="url(#b)" stroke-width="5"/>
+<path d="M-46 14h12v-12h12v12h12v12h-12v12h-12v-12h-12z" fill="url(#b)"/>
+<g fill="url(#b)"><circle cx="82" cy="-36" r="8"/><circle cx="82" cy="4" r="8"/><circle cx="62" cy="-16" r="8"/><circle cx="102" cy="-16" r="8"/></g>
+<circle cx="34" cy="20" r="34" fill="url(#l)"/><circle cx="34" cy="20" r="21" fill="#e9892b" stroke="#ffe2b0" stroke-width="5"/><circle cx="34" cy="20" r="8" fill="#ffe2b0"/>
+<path d="M-12 -34h24" stroke="url(#b)" stroke-width="6" stroke-linecap="round"/></g></defs>
+<rect width="512" height="512" rx="72" fill="url(#g)"/>
+<g transform="translate(256 34) scale(1.45)"><use href="#a"/></g><g transform="translate(24 34) scale(1.45)"><use href="#a"/></g><g transform="translate(488 34) scale(1.45)"><use href="#a"/></g>
+<circle cx="256" cy="300" r="240" fill="url(#l)"/>
+<use href="#pad" transform="translate(256 300) scale(1.45)"/></svg>
