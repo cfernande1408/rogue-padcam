@@ -13,6 +13,12 @@ Every setting can be changed while you play, from a menu that you control with t
 
 > **Testing branch (0.4).** Not tried in the game yet; `main` has the version to use. Made on and for a ROG Ally. The menu is in English and Spanish.
 
+![Third-person view of a shrine](docs/screenshots/shrine.jpg)
+
+| | |
+| --- | --- |
+| ![Talking distance](docs/screenshots/confessor.jpg) | ![Looking down at an altar](docs/screenshots/altar.jpg) |
+
 ## Controls
 
 | Input | Action |

@@ -5,14 +5,20 @@
 
 Click the right stick to drop behind your character, and click it again to go back to the isometric view. No keyboard, no WASD mod and no ToyBox needed: I play on a ROG Ally, so everything works from the controller.
 
+[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/shrine.jpg[/img][/center]
+
 [size=4][b]🎥 One-click third person[/b][/size]
 A quick click on [b]R3[/b] switches views. The camera sits behind your character, moves in when there is a wall behind you, and lets you look around with the right stick. The left stick moves your character relative to where you are looking.
+
+[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/confessor.jpg[/img][/center]
 
 [size=4][b]🔍 Your zoom stays yours[/b][/size]
 The mod uses its own camera distance and never changes the game's zoom. Dialogues, cutscenes, maps and combat keep the original camera, and third person comes back on its own when they end.
 
 [size=4][b]🎮 Menu made for the stick[/b][/size]
 Hold [b]R3[/b] to open the settings and change them in real time with the right stick: distance, height, shoulder offset, field of view, speeds, inverted axes, deadzone, smoothing and text size. The menu is in English and Spanish.
+
+[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/altar.jpg[/img][/center]
 
 [size=4][b]🚶 Follow while walking[/b][/size]
 Optional: the camera turns with you as you walk, so you barely need the right stick.
