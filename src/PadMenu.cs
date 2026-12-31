@@ -22,7 +22,7 @@ namespace RoguePadCam
 
 		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
 
-		private const float RowHeight = 40f;
+		private const float RowHeight = 37f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
 
@@ -101,6 +101,18 @@ namespace RoguePadCam
 					Name = Texts.T("Show ceilings", "Mostrar techos"),
 					Show = s => Texts.T(CeilingNames[s.Ceilings], CeilingNamesEs[s.Ceilings]),
 					Change = (s, d) => { s.Ceilings = (s.Ceilings + d + 3) % 3; ThirdPersonCamera.RefreshScenery(); }
+				},
+				new Row
+				{
+					Name = Texts.T("Made-up ceiling", "Techo inventado"),
+					Show = s => FakeCeiling.Status,
+					Change = (s, d) => { s.FakeCeiling = !s.FakeCeiling; FakeCeiling.Forget(); }
+				},
+				new Row
+				{
+					Name = Texts.T("Made-up ceiling height", "Altura del techo inventado"),
+					Show = s => s.CeilingHeight > 0f ? s.CeilingHeight.ToString("0") + " m" : Texts.T("Automatic", "Automática"),
+					Change = (s, d) => s.CeilingHeight = s.CeilingHeight > 0f ? s.CeilingHeight + d : (d > 0 ? 3f : 0f)
 				},
 				Flag(Texts.T("Draw further away", "Dibujar más lejos"), s => s.FarDraw, (s, v) => s.FarDraw = v),
 				new Row
@@ -196,7 +208,7 @@ namespace RoguePadCam
 		private GUIStyle Style(TextAnchor anchor)
 		{
 			GUIStyle style = new GUIStyle(GUI.skin.label);
-			style.fontSize = 28;
+			style.fontSize = 26;
 			style.alignment = anchor;
 			style.wordWrap = false;
 			style.normal.textColor = Color.white;
@@ -245,7 +257,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.3.1", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.4.1", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 (testing)
+
+- Experimental made-up ceiling that mirrors the room's floor, with adjustable height
+- Look further up
+
 ## 0.3.1
 
 - Menu in English and Spanish
