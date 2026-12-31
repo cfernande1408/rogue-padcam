@@ -14,6 +14,12 @@ Every setting can be changed while you play, from a menu that you control with t
 > **Early version (0.3).** Made on and for a ROG Ally. The menu is in English and Spanish.
 > Newer, untested features live in the [`testing`](https://github.com/cfernande1408/rogue-padcam/tree/testing) branch.
 
+![Third-person view of a shrine](docs/screenshots/shrine.jpg)
+
+| | |
+| --- | --- |
+| ![Talking distance](docs/screenshots/confessor.jpg) | ![Looking down at an altar](docs/screenshots/altar.jpg) |
+
 ## Controls
 
 | Input | Action |
