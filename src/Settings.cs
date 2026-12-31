@@ -31,8 +31,7 @@ namespace RoguePadCam
 		public bool SolidWalls = true;
 		public int Ceilings = 1; // 0 no, 1 los de sombra, 2 todo lo oculto
 		public bool FarDraw;
-		public bool FakeCeiling;
-		public float CeilingHeight; // 0 = automática
+		public int Language; // 0 automático, 1 inglés, 2 español
 		public bool HintShown;
 
 		public void Migrate()
@@ -59,7 +58,7 @@ namespace RoguePadCam
 			ShoulderOffset = Mathf.Clamp(ShoulderOffset, -1f, 1f);
 			AutoFollow = Mathf.Clamp(AutoFollow, 0f, 180f);
 			Ceilings = Ceilings < 0 || Ceilings > 2 ? 1 : Ceilings;
-			CeilingHeight = CeilingHeight < 2.5f ? 0f : Mathf.Clamp(CeilingHeight, 3f, 30f);
+			Language = Language < 0 || Language > 2 ? 0 : Language;
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);
 			if (PadMenu.ButtonIndex(ToggleButton) < 0)
 			{

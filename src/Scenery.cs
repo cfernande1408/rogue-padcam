@@ -26,7 +26,7 @@ namespace RoguePadCam
 		private static object _scannedRig;
 		private static float _scanTime;
 
-		public static string LastReport = "stick a la derecha";
+		public static string LastReport = "-";
 
 		public static void Enter(object rig, Vector3 character)
 		{
@@ -149,19 +149,19 @@ namespace RoguePadCam
 					continue;
 				}
 				string kind;
-				if (!renderer.gameObject.activeInHierarchy) { inactive++; kind = "inactivo"; }
-				else if (!renderer.enabled) { disabled++; kind = "apagado"; }
-				else if (renderer.shadowCastingMode == ShadowCastingMode.ShadowsOnly) { shadow++; kind = "solo sombra"; }
-				else if ((camera.cullingMask & (1 << renderer.gameObject.layer)) == 0) { layer++; kind = "capa oculta"; }
+				if (!renderer.gameObject.activeInHierarchy) { inactive++; kind = "inactive"; }
+				else if (!renderer.enabled) { disabled++; kind = "disabled"; }
+				else if (renderer.shadowCastingMode == ShadowCastingMode.ShadowsOnly) { shadow++; kind = "shadow only"; }
+				else if ((camera.cullingMask & (1 << renderer.gameObject.layer)) == 0) { layer++; kind = "hidden layer"; }
 				else { visible++; kind = "visible"; }
 				if (names.Length < 6000)
 				{
 					names.Append("\n  ").Append(kind).Append(": ").Append(renderer.name)
-						.Append(" a ").Append((bounds.min.y - position.y).ToString("0.0")).Append(" m");
+						.Append(" at ").Append((bounds.min.y - position.y).ToString("0.0")).Append(" m");
 				}
 			}
 			LastReport = "V" + visible + " S" + shadow + " A" + disabled + " I" + inactive + " C" + layer;
-			Main.WriteInfo("Techos sobre el personaje: " + LastReport + "  lejos=" + camera.farClipPlane.ToString("0") + names);
+			Main.WriteInfo("Ceilings above the character: " + LastReport + "  far=" + camera.farClipPlane.ToString("0") + names);
 			if (active)
 			{
 				Enter(rig, position);

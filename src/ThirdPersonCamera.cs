@@ -12,7 +12,7 @@ namespace RoguePadCam
 	{
 		private const float NearClip = 0.1f;
 		private const float FarClip = 1000f;
-		private const float MinPitch = -30f;
+		private const float MinPitch = -10f;
 		private const float MaxPitch = 60f;
 		private const float CameraRadius = 0.25f;
 		private const float MinCollisionDistance = 0.6f;
@@ -226,7 +226,7 @@ namespace RoguePadCam
 			}
 			catch (Exception ex)
 			{
-				Main.WriteLog("Escenario", ex);
+				Main.WriteLog("Scenery", ex);
 			}
 		}
 
@@ -238,7 +238,7 @@ namespace RoguePadCam
 			}
 			catch (Exception ex)
 			{
-				Main.WriteLog("Buscar techos", ex);
+				Main.WriteLog("Ceiling search", ex);
 			}
 		}
 
@@ -267,7 +267,6 @@ namespace RoguePadCam
 				_calmTime = 0f;
 				_rig = instance;
 				UnitColliders.Clear();
-				FakeCeiling.Forget();
 			}
 			if (!IsActive)
 			{
@@ -326,7 +325,6 @@ namespace RoguePadCam
 			rig.rotation = rigRotation;
 			rig.position = pivot + back * _distance - rigRotation * _cameraOffset;
 			HoldLens();
-			FakeCeiling.Draw(position, pivot + back * _distance);
 		}
 
 		public static void HoldLens()

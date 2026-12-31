@@ -17,9 +17,12 @@ namespace RoguePadCam
 		private static readonly int[] Buttons = { 339, 338, 336, 335, 334 };
 		private static readonly string[] ButtonNames = { "R3", "L3", "View", "RB", "LB" };
 
-		private static readonly string[] CeilingNames = { "No", "Los de sombra", "Todo lo oculto" };
+		private static readonly string[] CeilingNames = { "No", "Shadow-only", "Everything hidden" };
+		private static readonly string[] CeilingNamesEs = { "No", "Los de sombra", "Todo lo oculto" };
 
-		private const float RowHeight = 39f;
+		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
+
+		private const float RowHeight = 40f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
 
@@ -60,7 +63,7 @@ namespace RoguePadCam
 			return new Row
 			{
 				Name = name,
-				Show = s => get(s) ? "Sí" : "No",
+				Show = s => get(s) ? Texts.T("Yes", "Sí") : "No",
 				Change = (s, d) => set(s, !get(s))
 			};
 		}
@@ -69,62 +72,61 @@ namespace RoguePadCam
 		{
 			useGUILayout = false;
 			enabled = false;
+			BuildRows();
+		}
+
+		private void BuildRows()
+		{
 			_rows = new[]
 			{
-				Num("Distancia", "0.0", " m", 0.25f, s => s.Distance, (s, v) => s.Distance = v),
-				Num("Altura del hombro", "0.0", " m", 0.1f, s => s.ShoulderHeight, (s, v) => s.ShoulderHeight = v),
-				Num("Desplazamiento lateral", "0.0", " m", 0.1f, s => s.ShoulderOffset, (s, v) => s.ShoulderOffset = v),
-				Num("Ángulo inicial", "0", "°", 1f, s => s.Pitch, (s, v) => s.Pitch = v),
-				Num("Campo de visión", "0", "°", 1f, s => s.Fov, (s, v) => s.Fov = v),
-				Num("Velocidad de giro", "0", "", 10f, s => s.RotateSpeed, (s, v) => s.RotateSpeed = v),
-				Num("Velocidad vertical", "0", "", 5f, s => s.PitchSpeed, (s, v) => s.PitchSpeed = v),
-				Flag("Invertir horizontal", s => s.InvertX, (s, v) => s.InvertX = v),
-				Flag("Invertir vertical", s => s.InvertY, (s, v) => s.InvertY = v),
-				Num("Zona muerta", "0.00", "", 0.01f, s => s.Deadzone, (s, v) => s.Deadzone = v),
-				Num("Curva del stick", "0.0", "", 0.1f, s => s.Curve, (s, v) => s.Curve = v),
-				Num("Suavizado", "0.00", " s", 0.02f, s => s.Smoothing, (s, v) => s.Smoothing = v),
-				Num("Seguir al caminar (0 = no)", "0", "", 15f, s => s.AutoFollow, (s, v) => s.AutoFollow = v),
-				Flag("Volver tras el combate", s => s.ReturnAfterCombat, (s, v) => s.ReturnAfterCombat = v),
-				Flag("Mover al personaje directamente", s => s.DirectControl, (s, v) => s.DirectControl = v),
-				Flag("Colisión con paredes", s => s.Collision, (s, v) => s.Collision = v),
-				Flag("Paredes sin transparencia", s => s.SolidWalls, (s, v) => { s.SolidWalls = v; ThirdPersonCamera.RefreshScenery(); }),
+				Num(Texts.T("Distance", "Distancia"), "0.0", " m", 0.25f, s => s.Distance, (s, v) => s.Distance = v),
+				Num(Texts.T("Shoulder height", "Altura del hombro"), "0.0", " m", 0.1f, s => s.ShoulderHeight, (s, v) => s.ShoulderHeight = v),
+				Num(Texts.T("Side offset", "Desplazamiento lateral"), "0.0", " m", 0.1f, s => s.ShoulderOffset, (s, v) => s.ShoulderOffset = v),
+				Num(Texts.T("Starting angle", "Ángulo inicial"), "0", "°", 1f, s => s.Pitch, (s, v) => s.Pitch = v),
+				Num(Texts.T("Field of view", "Campo de visión"), "0", "°", 1f, s => s.Fov, (s, v) => s.Fov = v),
+				Num(Texts.T("Turn speed", "Velocidad de giro"), "0", "", 10f, s => s.RotateSpeed, (s, v) => s.RotateSpeed = v),
+				Num(Texts.T("Vertical speed", "Velocidad vertical"), "0", "", 5f, s => s.PitchSpeed, (s, v) => s.PitchSpeed = v),
+				Flag(Texts.T("Invert horizontal", "Invertir horizontal"), s => s.InvertX, (s, v) => s.InvertX = v),
+				Flag(Texts.T("Invert vertical", "Invertir vertical"), s => s.InvertY, (s, v) => s.InvertY = v),
+				Num(Texts.T("Deadzone", "Zona muerta"), "0.00", "", 0.01f, s => s.Deadzone, (s, v) => s.Deadzone = v),
+				Num(Texts.T("Stick curve", "Curva del stick"), "0.0", "", 0.1f, s => s.Curve, (s, v) => s.Curve = v),
+				Num(Texts.T("Smoothing", "Suavizado"), "0.00", " s", 0.02f, s => s.Smoothing, (s, v) => s.Smoothing = v),
+				Num(Texts.T("Follow while walking (0 = off)", "Seguir al caminar (0 = no)"), "0", "", 15f, s => s.AutoFollow, (s, v) => s.AutoFollow = v),
+				Flag(Texts.T("Return after combat", "Volver tras el combate"), s => s.ReturnAfterCombat, (s, v) => s.ReturnAfterCombat = v),
+				Flag(Texts.T("Direct character control", "Mover al personaje directamente"), s => s.DirectControl, (s, v) => s.DirectControl = v),
+				Flag(Texts.T("Wall collision", "Colisión con paredes"), s => s.Collision, (s, v) => s.Collision = v),
+				Flag(Texts.T("Solid walls", "Paredes sin transparencia"), s => s.SolidWalls, (s, v) => { s.SolidWalls = v; ThirdPersonCamera.RefreshScenery(); }),
 				new Row
 				{
-					Name = "Mostrar techos",
-					Show = s => CeilingNames[s.Ceilings],
+					Name = Texts.T("Show ceilings", "Mostrar techos"),
+					Show = s => Texts.T(CeilingNames[s.Ceilings], CeilingNamesEs[s.Ceilings]),
 					Change = (s, d) => { s.Ceilings = (s.Ceilings + d + 3) % 3; ThirdPersonCamera.RefreshScenery(); }
 				},
+				Flag(Texts.T("Draw further away", "Dibujar más lejos"), s => s.FarDraw, (s, v) => s.FarDraw = v),
 				new Row
 				{
-					Name = "Techo inventado",
-					Show = s => FakeCeiling.Status,
-					Change = (s, d) => { s.FakeCeiling = !s.FakeCeiling; FakeCeiling.Forget(); }
-				},
-				new Row
-				{
-					Name = "Altura del techo inventado",
-					Show = s => s.CeilingHeight > 0f ? s.CeilingHeight.ToString("0") + " m" : "Automática",
-					Change = (s, d) => s.CeilingHeight = s.CeilingHeight > 0f ? s.CeilingHeight + d : (d > 0 ? 3f : 0f)
-				},
-				Flag("Dibujar más lejos", s => s.FarDraw, (s, v) => s.FarDraw = v),
-				new Row
-				{
-					Name = "Buscar techos aquí",
+					Name = Texts.T("Look for ceilings here", "Buscar techos aquí"),
 					Show = s => Scenery.LastReport,
 					Change = (s, d) => { if (d > 0) ThirdPersonCamera.ReportCeilings(); }
 				},
 				new Row
 				{
-					Name = "Botón del mod",
+					Name = Texts.T("Mod button", "Botón del mod"),
 					Show = s => ButtonName(s.ToggleButton),
 					Change = (s, d) => s.ToggleButton = Buttons[(ButtonIndex(s.ToggleButton) + d + Buttons.Length) % Buttons.Length]
 				},
-				Num("Tamaño del texto", "0.0", "x", 0.1f, s => s.TextScale, (s, v) => s.TextScale = v),
 				new Row
 				{
-					Name = "Restaurar valores",
-					Show = s => "stick a la derecha",
-					Change = (s, d) => { if (d > 0) { Main.ResetSettings(); ThirdPersonCamera.RefreshScenery(); } }
+					Name = Texts.T("Language", "Idioma"),
+					Show = s => LanguageNames[s.Language],
+					Change = (s, d) => { s.Language = (s.Language + d + 3) % 3; BuildRows(); }
+				},
+				Num(Texts.T("Text size", "Tamaño del texto"), "0.0", "x", 0.1f, s => s.TextScale, (s, v) => s.TextScale = v),
+				new Row
+				{
+					Name = Texts.T("Reset to defaults", "Restaurar valores"),
+					Show = s => Texts.T("push right", "stick a la derecha"),
+					Change = (s, d) => { if (d > 0) { Main.ResetSettings(); BuildRows(); ThirdPersonCamera.RefreshScenery(); } }
 				}
 			};
 		}
@@ -194,7 +196,7 @@ namespace RoguePadCam
 		private GUIStyle Style(TextAnchor anchor)
 		{
 			GUIStyle style = new GUIStyle(GUI.skin.label);
-			style.fontSize = 27;
+			style.fontSize = 28;
 			style.alignment = anchor;
 			style.wordWrap = false;
 			style.normal.textColor = Color.white;
@@ -233,7 +235,9 @@ namespace RoguePadCam
 			{
 				Rect hint = new Rect((w - 1240f) / 2f, h * 0.12f, 1240f, 60f);
 				Fill(hint, new Color(0f, 0f, 0f, 0.8f));
-				GUI.Label(hint, button + ": cambiar vista  ·  " + button + " + stick der.: zoom / centrar  ·  Mantener " + button + ": ajustes", _center);
+				GUI.Label(hint, Texts.T(
+					button + ": switch view  ·  " + button + " + right stick: zoom / centre  ·  Hold " + button + ": settings",
+					button + ": cambiar vista  ·  " + button + " + stick der.: zoom / centrar  ·  Mantener " + button + ": ajustes"), _center);
 				GUI.matrix = old;
 				return;
 			}
@@ -241,7 +245,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.4", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.3.1", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{
@@ -254,7 +258,9 @@ namespace RoguePadCam
 				string value = _rows[i].Show(s);
 				GUI.Label(new Rect(panel.x + 26f, y, Width - 52f, RowHeight), on ? "<  " + value + "  >" : value, _right);
 			}
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Stick derecho: elegir y cambiar  ·  " + button + ": guardar y cerrar", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), Texts.T(
+				"Right stick: select and change  ·  " + button + ": save and close",
+				"Stick derecho: elegir y cambiar  ·  " + button + ": guardar y cerrar"), _center);
 			GUI.matrix = old;
 		}
 	}

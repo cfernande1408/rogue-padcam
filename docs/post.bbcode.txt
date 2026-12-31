@@ -12,13 +12,13 @@ A quick click on [b]R3[/b] switches views. The camera sits behind your character
 The mod uses its own camera distance and never changes the game's zoom. Dialogues, cutscenes, maps and combat keep the original camera, and third person comes back on its own when they end.
 
 [size=4][b]🎮 Menu made for the stick[/b][/size]
-Hold [b]R3[/b] to open the settings and change them in real time with the right stick: distance, height, shoulder offset, field of view, speeds, inverted axes, deadzone, smoothing and text size.
+Hold [b]R3[/b] to open the settings and change them in real time with the right stick: distance, height, shoulder offset, field of view, speeds, inverted axes, deadzone, smoothing and text size. The menu is in English and Spanish.
 
 [size=4][b]🚶 Follow while walking[/b][/size]
 Optional: the camera turns with you as you walk, so you barely need the right stick.
 
-[size=4][b]🏛️ Solid walls and ceilings[/b][/size]
-Scenery close to the camera no longer dissolves. There is also an [b]experimental[/b] made-up ceiling for rooms that have no roof, which mirrors the floor up there.
+[size=4][b]🏛️ Solid walls[/b][/size]
+Scenery close to the camera no longer dissolves.
 
 [size=4][b]🕹️ Controls[/b][/size]
 [list]
@@ -38,7 +38,7 @@ You can change the button to L3, View, RB or LB in the menu.
 
 [size=4][b]📥 Installation[/b][/size]
 [list=1]
-[*]Download [url=https://github.com/cfernande1408/rogue-padcam/releases]RoguePadCam-0.4.zip[/url]
+[*]Download [url=https://github.com/cfernande1408/rogue-padcam/releases]RoguePadCam-0.3.1.zip[/url]
 [*]Install it with Vortex, or unzip it into:
 [code]%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\[/code]
 [*]Start the game with your controller and click R3 while exploring
@@ -51,7 +51,6 @@ Remove it in Vortex, or delete the [b]RoguePadCam[/b] folder.
 [size=4][b]⚠️ Known issues[/b][/size]
 [list]
 [*]This is an early version, so expect rough edges
-[*]The in-game menu is in Spanish for now
 [*]Levels are built to be seen from above, so looking up shows black where there is no roof
 [*]While exploring, R3 replaces the game's rotate / pan toggle. In combat it works as usual
 [*]If the camera sits too close indoors, turn off wall collision

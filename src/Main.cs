@@ -31,16 +31,16 @@ namespace RoguePadCam
 			_logFilePath = Path.Combine(modEntry.Path, "RoguePadCam.log");
 			modEntry.OnGUI = OnGUI;
 			Unload(modEntry);
-			Step("ajustes", () => Settings = UnityModManager.ModSettings.Load<Settings>(modEntry) ?? new Settings());
-			Step("limites", () => { Settings.Migrate(); Settings.ClampAll(); });
-			Step("objeto", () =>
+			Step("settings", () => Settings = UnityModManager.ModSettings.Load<Settings>(modEntry) ?? new Settings());
+			Step("limits", () => { Settings.Migrate(); Settings.ClampAll(); });
+			Step("object", () =>
 			{
 				_driverObject = new GameObject("RoguePadCam");
 				Object.DontDestroyOnLoad(_driverObject);
 			});
 			Step("menu", () => PadMenu.Instance = _driverObject.AddComponent<PadMenu>());
-			Step("camara", () => _driverObject.AddComponent<ThirdPersonCamera>());
-			Step("parches", () => ApplyPatches(modEntry.Info.Id));
+			Step("camera", () => _driverObject.AddComponent<ThirdPersonCamera>());
+			Step("patches", () => ApplyPatches(modEntry.Info.Id));
 			// Siempre true: el gestor solo enseña las opciones (y los errores) de los mods activos.
 			return true;
 		}
@@ -54,7 +54,7 @@ namespace RoguePadCam
 			}
 			catch (Exception ex)
 			{
-				WriteLog("Fallo al cargar: " + name, ex);
+				WriteLog("Failed to load: " + name, ex);
 				return false;
 			}
 		}
@@ -71,7 +71,7 @@ namespace RoguePadCam
 			Patches.StickHooked = Patch(GameApi.RightStick, "StickPrefix", null);
 			foreach (string name in GameApi.Missing)
 			{
-				WriteLog("No encontrado en el juego: " + name, null);
+				WriteLog("Not found in the game: " + name, null);
 			}
 		}
 
@@ -81,7 +81,7 @@ namespace RoguePadCam
 			{
 				return false; // ya consta en GameApi.Missing
 			}
-			return Step("parche " + target.Name, () => _harmony.Patch(target, Hook(prefix), Hook(postfix)));
+			return Step("patch " + target.Name, () => _harmony.Patch(target, Hook(prefix), Hook(postfix)));
 		}
 
 		private static HarmonyMethod Hook(string name)
@@ -135,8 +135,10 @@ namespace RoguePadCam
 
 		private static void OnGUI(UnityModManager.ModEntry modEntry)
 		{
-			GUILayout.Label("Rogue PadCam 0.4: los ajustes se cambian en el juego, manteniendo pulsado "
-				+ PadMenu.ButtonName(Settings.ToggleButton) + ".", Array.Empty<GUILayoutOption>());
+			string button = PadMenu.ButtonName(Settings.ToggleButton);
+			GUILayout.Label("Rogue PadCam 0.3.1: " + Texts.T(
+				"hold " + button + " while playing to change the settings.",
+				"mantén " + button + " mientras juegas para cambiar los ajustes."), Array.Empty<GUILayoutOption>());
 			foreach (string error in Errors)
 			{
 				GUILayout.Label(error, Array.Empty<GUILayoutOption>());

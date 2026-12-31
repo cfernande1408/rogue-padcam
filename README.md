@@ -11,7 +11,8 @@ intends. When they end, the third-person view comes back on its own.
 
 Every setting can be changed while you play, from a menu that you control with the right stick.
 
-> **Early version (0.4).** Made on and for a ROG Ally. The in-game menu is in Spanish for now.
+> **Early version (0.3).** Made on and for a ROG Ally. The menu is in English and Spanish.
+> Newer, untested features live in the [`testing`](https://github.com/cfernande1408/rogue-padcam/tree/testing) branch.
 
 ## Controls
 
@@ -33,11 +34,11 @@ rotate / pan toggle; in combat it works as usual.
 - **Follow while walking**: the camera turns with you, so you can play almost one-handed
 - **Wall collision**: the camera moves in instead of going through walls
 - **Solid walls**: stops the game from dissolving scenery close to the camera
-- **Made-up ceiling** (experimental): most rooms have no roof, so this mirrors the floor up there
+- **Language**: English or Spanish
 
 ## Installation
 
-1. Download `RoguePadCam-0.4.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.3.1.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.
