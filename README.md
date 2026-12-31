@@ -1,0 +1,72 @@
+![Rogue PadCam](docs/banner.png)
+
+# Rogue PadCam
+
+A third-person camera for Warhammer 40,000: Rogue Trader, made for the gamepad. Click the
+right stick to drop behind your character, click it again to go back to the isometric view.
+
+It needs no keyboard, no WASD mod and no ToyBox. It also keeps its own camera distance instead
+of changing the game's zoom, so dialogues, cutscenes, maps and combat look exactly as the game
+intends. When they end, the third-person view comes back on its own.
+
+Every setting can be changed while you play, from a menu that you control with the right stick.
+
+> **Early version (0.4).** Made on and for a ROG Ally. The in-game menu is in Spanish for now.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Click **R3** | Switch between isometric and third person |
+| **Right stick** | Look around |
+| Hold **R3** + stick up / down | Camera distance |
+| Hold **R3** + stick left / right | Centre the camera behind the character |
+| Hold **R3** without moving the stick | Settings menu (click again to save and close) |
+
+The button can be changed to L3, View, RB or LB. While exploring, R3 replaces the game's own
+rotate / pan toggle; in combat it works as usual.
+
+## Settings
+
+- **Camera**: distance, shoulder height, side offset, starting angle, field of view
+- **Stick**: speeds, invert X / Y, deadzone, response curve, smoothing
+- **Follow while walking**: the camera turns with you, so you can play almost one-handed
+- **Wall collision**: the camera moves in instead of going through walls
+- **Solid walls**: stops the game from dissolving scenery close to the camera
+- **Made-up ceiling** (experimental): most rooms have no roof, so this mirrors the floor up there
+
+## Installation
+
+1. Download `RoguePadCam-0.4.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+2. Install it with Vortex, or unzip it into
+   `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
+3. Start the game and choose to play with a controller.
+
+Rogue Trader already includes Unity Mod Manager, so there is nothing else to install. Do not
+use it together with another camera mod.
+
+## Known issues
+
+- Levels are built to be seen from above. Looking up shows black where there is no roof.
+- If the camera sits too close indoors, turn off wall collision in the menu.
+- If something fails to load, the mod's options in Unity Mod Manager (Ctrl+F10) list the error.
+
+## Building
+
+.NET SDK and the game installed:
+
+```powershell
+dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Warhammer 40,000 Rogue Trader"
+```
+
+## Credits
+
+- [SolemnScribe](https://github.com/SolemnScribe/ServoSkullArcaneEyeCameraControls) for Servo-Skull
+  Camera Controls (MIT), whose source was the reference for how the game's camera works.
+- wackyphill for [WrathCam](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1331),
+  the Wrath of the Righteous mod where this one started.
+- The Unity Mod Manager and Harmony teams.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Unofficial fan mod, not affiliated with Owlcat Games or Games Workshop.
