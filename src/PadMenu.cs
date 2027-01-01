@@ -297,7 +297,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.7", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.8", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

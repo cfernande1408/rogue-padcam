@@ -23,6 +23,10 @@ namespace RoguePadCam
 		private const float RecenterSpeed = 540f;
 		private const float ZoomSpeed = 5f;
 		private const float ReturnDelay = 0.4f;
+		// Palancas y mecanismos van por tramos: escena, un momento normal, otra escena. Hay que esperar a que acabe todo.
+		private const float SceneReturnDelay = 1.5f;
+		private const float MaxReturnDelay = 6f;
+		private const float SettledAfter = 8f;
 		private const int RaycastLayers = -5; // todas menos "Ignore Raycast"
 
 		private static readonly ButtonGesture Gesture = new ButtonGesture();
@@ -33,6 +37,11 @@ namespace RoguePadCam
 		private static float _side;
 		private static bool _allowed;   // si ahora mismo se puede
 		private static float _calmTime;
+		private static float _returnDelay = ReturnDelay;
+		private static float _sceneDelay = SceneReturnDelay;
+		private static float _activeTime;
+		private static bool _inCutscene;
+		private static bool _backFromScene;
 		private static object _rig;
 		private static bool _switchedCursor;
 
@@ -126,7 +135,22 @@ namespace RoguePadCam
 			_allowed = rig != null && !combat && GameApi.Exploring(_rig) && GameApi.Character != null;
 			if (!_allowed)
 			{
+				if (GameApi.InCutscene)
+				{
+					if (IsActive && _backFromScene && _activeTime < SettledAfter)
+					{
+						_sceneDelay = Mathf.Min(_sceneDelay * 2f, MaxReturnDelay); // se volvió demasiado pronto
+					}
+					_inCutscene = true;
+					_returnDelay = _sceneDelay;
+				}
+				else
+				{
+					_inCutscene = false;
+					_returnDelay = ReturnDelay;
+				}
 				_calmTime = 0f;
+				_activeTime = 0f;
 				Deactivate();
 				return;
 			}
@@ -135,9 +159,21 @@ namespace RoguePadCam
 				GameApi.UseRotateMode(); // sin el R3 del juego no habría forma de salir del modo desplazar
 			}
 			_calmTime += dt;
-			if (_view != View.Isometric && !IsActive && _calmTime >= ReturnDelay)
+			if (IsActive)
+			{
+				_activeTime += dt;
+				if (_activeTime >= SettledAfter)
+				{
+					_backFromScene = false;
+					_sceneDelay = SceneReturnDelay;
+				}
+			}
+			else if (_view != View.Isometric && _calmTime >= _returnDelay && !GameApi.CameraTravelling(_rig))
 			{
 				Activate();
+				_activeTime = 0f;
+				_backFromScene = _inCutscene;
+				_inCutscene = false;
 			}
 		}
 

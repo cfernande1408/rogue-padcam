@@ -28,6 +28,8 @@ namespace RoguePadCam
 		private static object _rewiredPlayer;
 		private static readonly List<object> PlayModes = new List<object>();
 		private static readonly List<object> SceneModes = new List<object>();
+		private static object _cutsceneMode;
+		private static MemberInfo _scrolling;
 		private static readonly Dictionary<Type, MemberInfo> ViewTransforms = new Dictionary<Type, MemberInfo>();
 
 		public static void Init()
@@ -63,7 +65,10 @@ namespace RoguePadCam
 				}
 			}
 
+			_cutsceneMode = Get(Member(modes, "Cutscene"), null);
+
 			Type rig = Find("Kingmaker.View.CameraRig");
+			_scrolling = Need(rig, "IsScrollingByRoutine");
 			RigUpdate = NeedMethod(rig, "UpdateInternal", null);
 			RigScreenBasis = NeedMethod(rig, "FigureOutScreenBasis", null);
 			RigWorldToViewport = NeedMethod(rig, "WorldToViewport", new[] { typeof(Vector3) });
@@ -261,6 +266,22 @@ namespace RoguePadCam
 				object game = Game;
 				return game != null && True(_inCombat, Get(_player, game));
 			}
+		}
+
+		/// Escena con el control bloqueado: cinemáticas, y también palancas, puertas y mecanismos.
+		public static bool InCutscene
+		{
+			get
+			{
+				object game = Game;
+				return game != null && _cutsceneMode != null && Equals(Get(_mode, game), _cutsceneMode);
+			}
+		}
+
+		/// El juego está llevando la cámara a algún sitio.
+		public static bool CameraTravelling(object rig)
+		{
+			return rig != null && True(_scrolling, rig);
 		}
 
 		public static bool InScene

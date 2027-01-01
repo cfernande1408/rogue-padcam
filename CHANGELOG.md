@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.8 (testing)
+
+- Fixed: the view kept switching between isometric and third person during actions made of several short scenes, such as levers. It now waits until the whole action ends
+
 ## 0.5.7 (testing)
 
 - With Cinematic Camera Controls: hold R3 and push up or down to tilt the camera in dialogues. The angle is remembered between speakers. An option brings back zoom

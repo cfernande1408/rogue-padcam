@@ -46,7 +46,7 @@ rotate / pan toggle; in combat it works as usual.
 
 ## Installation
 
-1. Download `RoguePadCam-0.5.7.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.5.8.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.
