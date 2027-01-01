@@ -23,6 +23,7 @@ namespace RoguePadCam
 		private static readonly List<Renderer> ShownShadow = new List<Renderer>();
 		private static readonly List<Renderer> ShownDisabled = new List<Renderer>();
 		private static readonly List<Behaviour> HeldFaders = new List<Behaviour>();
+		private static Camera _unculled;
 		private static object _scannedRig;
 		private static float _scanTime;
 
@@ -42,6 +43,13 @@ namespace RoguePadCam
 						HeldFaders.Add(fader);
 					}
 				}
+			}
+			Camera camera = GameApi.CameraOf(rig);
+			if (Main.Settings.SolidWalls && camera != null && camera.useOcclusionCulling)
+			{
+				// El juego puede descartar paredes calculando solo para la vista desde arriba.
+				camera.useOcclusionCulling = false;
+				_unculled = camera;
 			}
 			int mode = Main.Settings.Ceilings;
 			if (mode == CeilingsOff)
@@ -68,8 +76,25 @@ namespace RoguePadCam
 			}
 		}
 
+		/// Si el juego vuelve a encender la transparencia a mitad, se apaga otra vez.
+		public static void Hold()
+		{
+			foreach (Behaviour fader in HeldFaders)
+			{
+				if (fader != null && fader.enabled)
+				{
+					fader.enabled = false;
+				}
+			}
+		}
+
 		public static void Leave()
 		{
+			if (_unculled != null)
+			{
+				_unculled.useOcclusionCulling = true;
+			}
+			_unculled = null;
 			foreach (Behaviour fader in HeldFaders)
 			{
 				if (fader != null)

@@ -119,7 +119,7 @@ namespace RoguePadCam
 
 		public static void ResetSettings()
 		{
-			Settings = new Settings { HintShown = true, Version = 3 };
+			Settings = new Settings { HintShown = true, Version = 4 };
 		}
 
 		public static void SaveSettings()
@@ -142,7 +142,7 @@ namespace RoguePadCam
 		private static void OnGUI(UnityModManager.ModEntry modEntry)
 		{
 			string button = PadMenu.ButtonName(Settings.ToggleButton);
-			GUILayout.Label("Rogue PadCam 0.5.0: " + Texts.T(
+			GUILayout.Label("Rogue PadCam 0.5.1: " + Texts.T(
 				"hold " + button + " while playing to change the settings.",
 				"mantén " + button + " mientras juegas para cambiar los ajustes."), Array.Empty<GUILayoutOption>());
 			foreach (string error in Errors)

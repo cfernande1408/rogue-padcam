@@ -329,6 +329,7 @@ namespace RoguePadCam
 			rig.rotation = rigRotation;
 			rig.position = pivot + back * _distance - rigRotation * _cameraOffset;
 			HoldLens();
+			Scenery.Hold();
 			if (s.FakeCeiling)
 			{
 				FakeCeiling.Draw(position, pivot + back * _distance);

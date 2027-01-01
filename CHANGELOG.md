@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 (testing)
+
+- Fixed: black panels covering walls next to doors. Show ceilings is now off by default
+- Solid walls also keeps the game from skipping walls it thinks are out of sight
+
 ## 0.5.0 (testing)
 
 - Works together with Cinematic Camera Controls by nublet088: third person is ours, dialogues, scenes, combat and the isometric view are theirs
