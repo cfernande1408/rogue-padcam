@@ -17,6 +17,7 @@ Every setting can be changed while you play, from a menu that you control with t
 
 | | |
 | --- | --- |
+| ![Dialogue with Cinematic Camera Controls](docs/screenshots/dialogue.jpg) | ![Settings menu](docs/screenshots/menu.jpg) |
 | ![Talking distance](docs/screenshots/confessor.jpg) | ![Looking down at an altar](docs/screenshots/altar.jpg) |
 
 ## Controls

@@ -18,11 +18,16 @@ Turn on [b]Follow while walking[/b] and the camera swings behind you as you move
 [size=4][b]⚔️ Combat, Dialogues & Cutscenes[/b][/size]
 The mod steps aside for combat, dialogues, cutscenes and maps, so you see them as the game intends. When they end, third person comes back on its own. If you would rather stay isometric after a fight, turn off [b]Return after combat[/b].
 
+[size=4][b]🎬 Works With Cinematic Camera[/b][/size]
+[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/dialogue.jpg[/img][/center]
+Install [url=https://www.nexusmods.com/warhammer40kroguetrader/mods/981][b]Cinematic Camera Controls[/b][/url] by nublet088 next to this mod and they share the camera: theirs takes the isometric view, dialogues, scenes and combat, and third person stays here. They find each other on their own. In dialogues, push the right stick sideways to turn, or hold it in and push up or down to zoom.
+
 [size=4][b]🎨 Camera Settings[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/altar.jpg[/img][/center]
 Set the distance, shoulder height, side offset, starting angle and field of view to get anything from a tight over-the-shoulder shot to a high, wide one. You can also change distance at any time by holding [b]R3[/b] and pushing the stick up or down.
 
 [size=4][b]⚙️ Gamepad Menu[/b][/size]
+[center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/menu.jpg[/img][/center]
 Hold [b]R3[/b] to open a menu made for the right stick: up and down to choose, left and right to change. The game keeps running behind it, so you see every change live. Click [b]R3[/b] to save and close.
 [list]
 [*][b]Camera:[/b] distance, shoulder height, side offset, starting angle, field of view
@@ -57,10 +62,11 @@ See the [b]Changelogs[/b] tab for everything that changed in each version.
 [*][b]Warhammer 40,000: Rogue Trader[/b] on PC
 [*][b]A controller[/b], or a handheld like the ROG Ally
 [*][b]Unity Mod Manager[/b], which the game already includes
+[*][b]Optional:[/b] [url=https://www.nexusmods.com/warhammer40kroguetrader/mods/981]Cinematic Camera Controls[/url] 0.2.0 for dialogues, and [url=https://www.nexusmods.com/warhammer40kroguetrader/mods/982]Living Faces[/url] to animate them
 [/list]
 
 [size=4][b]📥 Installation[/b][/size]
-[b]IMPORTANT:[/b] remove any other camera mod first, or they will fight over the camera.
+[b]IMPORTANT:[/b] remove other camera mods first, except Cinematic Camera Controls, or they will fight over the camera.
 
 With [b]Vortex[/b], install it, enable it and press [b]Deploy Mods[/b]. To install it by hand:
 [list=1]
