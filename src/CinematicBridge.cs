@@ -5,7 +5,7 @@ using HarmonyLib;
 namespace RoguePadCam
 {
 	/// Convivencia con Cinematic Camera, de nublet088 (Nexus 981), con permiso de su autor.
-	/// En tercera persona le pedimos que espere; en todo lo demás (isométrica, diálogos, escenas, combate) manda la suya.
+	/// Por defecto la suya lleva diálogos y escenas; se puede ampliar a la isométrica y el combate. La tercera persona es siempre nuestra.
 	/// No se toca su archivo: solo se le dice en memoria cuándo no puede usar la cámara.
 	public static class CinematicBridge
 	{
@@ -18,7 +18,9 @@ namespace RoguePadCam
 
 		public static string Status
 		{
-			get { return Attached ? Texts.T("Working together", "Funcionando juntos") : Texts.T("Not found", "No detectada"); }
+			get { return !Attached ? Texts.T("Not found", "No detectada")
+					: Main.Settings.CinematicEverywhere ? Texts.T("Everywhere but third person", "Todo menos 3ª persona")
+					: Texts.T("Dialogues and scenes", "Diálogos y escenas"); }
 		}
 
 		/// Se llama con una partida en marcha, cuando ya están cargados todos los mods.
@@ -66,7 +68,7 @@ namespace RoguePadCam
 
 		public static void UsablePostfix(ref bool __result)
 		{
-			if (ThirdPersonCamera.IsActive)
+			if (__result && (ThirdPersonCamera.IsActive || (!Main.Settings.CinematicEverywhere && ThirdPersonCamera.InPlay)))
 			{
 				__result = false;
 			}

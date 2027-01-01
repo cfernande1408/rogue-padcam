@@ -17,12 +17,10 @@ namespace RoguePadCam
 		private static readonly int[] Buttons = { 339, 338, 336, 335, 334 };
 		private static readonly string[] ButtonNames = { "R3", "L3", "View", "RB", "LB" };
 
-		private static readonly string[] CeilingNames = { "No", "Shadow-only", "Everything hidden" };
-		private static readonly string[] CeilingNamesEs = { "No", "Los de sombra", "Todo lo oculto" };
 
 		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
 
-		private const float RowHeight = 36f;
+		private const float RowHeight = 38f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
 
@@ -98,12 +96,6 @@ namespace RoguePadCam
 				Flag(Texts.T("Solid walls", "Paredes sin transparencia"), s => s.SolidWalls, (s, v) => { s.SolidWalls = v; ThirdPersonCamera.RefreshScenery(); }),
 				new Row
 				{
-					Name = Texts.T("Show ceilings", "Mostrar techos"),
-					Show = s => Texts.T(CeilingNames[s.Ceilings], CeilingNamesEs[s.Ceilings]),
-					Change = (s, d) => { s.Ceilings = (s.Ceilings + d + 3) % 3; ThirdPersonCamera.RefreshScenery(); }
-				},
-				new Row
-				{
 					Name = Texts.T("Made-up ceiling (testing)", "Techo inventado (pruebas)"),
 					Show = s => FakeCeiling.Status,
 					Change = (s, d) => { s.FakeCeiling = !s.FakeCeiling; FakeCeiling.Forget(); }
@@ -117,15 +109,9 @@ namespace RoguePadCam
 				Flag(Texts.T("Draw further away", "Dibujar más lejos"), s => s.FarDraw, (s, v) => s.FarDraw = v),
 				new Row
 				{
-					Name = Texts.T("Look for ceilings here", "Buscar techos aquí"),
-					Show = s => Scenery.LastReport,
-					Change = (s, d) => { if (d > 0) ThirdPersonCamera.ReportCeilings(); }
-				},
-				new Row
-				{
 					Name = "Cinematic Camera",
 					Show = s => CinematicBridge.Status,
-					Change = (s, d) => { }
+					Change = (s, d) => { if (CinematicBridge.Attached) s.CinematicEverywhere = !s.CinematicEverywhere; }
 				},
 				new Row
 				{
@@ -263,7 +249,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.1", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.2", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

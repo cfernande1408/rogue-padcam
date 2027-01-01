@@ -24,12 +24,14 @@ namespace RoguePadCam
 		private static MethodInfo _switchCursor, _getAxis;
 		private static object _rewiredPlayer;
 		private static readonly List<object> PlayModes = new List<object>();
+		private static readonly List<object> SceneModes = new List<object>();
 		private static readonly Dictionary<Type, MemberInfo> ViewTransforms = new Dictionary<Type, MemberInfo>();
 
 		public static void Init()
 		{
 			Missing.Clear();
 			PlayModes.Clear();
+			SceneModes.Clear();
 			Type game = Find("Kingmaker.Game");
 			_gameInstance = Need(game, "Instance");
 			_mode = Need(game, "CurrentMode");
@@ -47,6 +49,14 @@ namespace RoguePadCam
 				if (mode != null)
 				{
 					PlayModes.Add(mode);
+				}
+			}
+			foreach (string name in new[] { "Dialog", "Cutscene" })
+			{
+				object mode = Get(Member(modes, name), null);
+				if (mode != null)
+				{
+					SceneModes.Add(mode);
 				}
 			}
 
@@ -213,6 +223,15 @@ namespace RoguePadCam
 			{
 				object game = Game;
 				return game != null && True(_inCombat, Get(_player, game));
+			}
+		}
+
+		public static bool InScene
+		{
+			get
+			{
+				object game = Game;
+				return game != null && (SceneModes.Contains(Get(_mode, game)) || True(_hasDialog, Get(_ui, null)));
 			}
 		}
 

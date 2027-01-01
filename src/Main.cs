@@ -142,20 +142,12 @@ namespace RoguePadCam
 		private static void OnGUI(UnityModManager.ModEntry modEntry)
 		{
 			string button = PadMenu.ButtonName(Settings.ToggleButton);
-			GUILayout.Label("Rogue PadCam 0.5.1: " + Texts.T(
+			GUILayout.Label("Rogue PadCam 0.5.2: " + Texts.T(
 				"hold " + button + " while playing to change the settings.",
 				"mantén " + button + " mientras juegas para cambiar los ajustes."), Array.Empty<GUILayoutOption>());
 			foreach (string error in Errors)
 			{
 				GUILayout.Label(error, Array.Empty<GUILayoutOption>());
-			}
-		}
-
-		public static void WriteInfo(string text)
-		{
-			if (_logFilePath != null)
-			{
-				File.AppendAllText(_logFilePath, text + "\n");
 			}
 		}
 

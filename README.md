@@ -45,7 +45,7 @@ rotate / pan toggle; in combat it works as usual.
 
 ## Installation
 
-1. Download `RoguePadCam-0.5.1.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.5.2.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.
@@ -56,8 +56,8 @@ use it together with any other camera mod.
 ## Works with
 
 - [Cinematic Camera Controls](https://www.nexusmods.com/warhammer40kroguetrader/mods/981) by
-  nublet088 (0.1.7 or 0.2.0): its camera handles the isometric view, dialogues, scenes and combat,
-  and Rogue PadCam handles third person. Both are found automatically, with nothing to set up.
+  nublet088 (0.1.7 or 0.2.0): its camera handles dialogues and scenes, and Rogue PadCam handles third person. It is found
+  automatically, and the menu can extend it to the isometric view and combat.
 - [Living Faces](https://www.nexusmods.com/warhammer40kroguetrader/mods/982), by the same author,
   brings those close-ups to life. Optional.
 

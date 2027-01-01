@@ -12,8 +12,8 @@ namespace RoguePadCam
 	{
 		private const float NearClip = 0.1f;
 		private const float FarClip = 1000f;
-		private const float MinPitch = -10f;
-		private const float MinPitchCeiling = -30f; // con techo inventado merece la pena mirar arriba
+		private const float MinPitch = -45f;
+		private const float MinOrbit = -5f; // a partir de aquí la cámara no baja más: solo mira hacia arriba
 		private const float MaxPitch = 60f;
 		private const float CameraRadius = 0.25f;
 		private const float MinCollisionDistance = 0.6f;
@@ -49,6 +49,12 @@ namespace RoguePadCam
 		private static Vector3 _lastPosition;
 
 		public static bool IsActive { get; private set; }
+
+		/// Exploración o combate: todo lo que no es un diálogo o una escena.
+		public static bool InPlay
+		{
+			get { return !GameApi.InScene; }
+		}
 
 		public static bool OwnsClick
 		{
@@ -224,23 +230,11 @@ namespace RoguePadCam
 			}
 			try
 			{
-				Scenery.Enter(_rig, character.position);
+				Scenery.Enter(_rig);
 			}
 			catch (Exception ex)
 			{
 				Main.WriteLog("Scenery", ex);
-			}
-		}
-
-		public static void ReportCeilings()
-		{
-			try
-			{
-				Scenery.Report(_rig);
-			}
-			catch (Exception ex)
-			{
-				Main.WriteLog("Ceiling search", ex);
 			}
 		}
 
@@ -314,7 +308,7 @@ namespace RoguePadCam
 				float offset = Mathf.Abs(s.ShoulderOffset);
 				pivot = pivot + side * (s.Collision ? FreeDistance(pivot, side, offset, 0f) : offset);
 			}
-			Vector3 back = rotation * Vector3.back;
+			Vector3 back = Quaternion.Euler(Mathf.Max(_pitch, MinOrbit), _yaw, 0f) * Vector3.back;
 			float wanted = s.Collision ? FreeDistance(pivot, back, s.Distance, MinCollisionDistance) : s.Distance;
 			_distance += (wanted - _distance) * (1f - Mathf.Exp(-(wanted < _distance ? PullInRate : PullOutRate) * dt));
 
@@ -380,7 +374,7 @@ namespace RoguePadCam
 			_lookY += (y - _lookY) * blend;
 			_yaw += _lookX * (s.InvertX ? -1f : 1f) * s.RotateSpeed * dt;
 			_pitch = Mathf.Clamp(_pitch - _lookY * (s.InvertY ? -1f : 1f) * s.PitchSpeed * dt,
-				s.FakeCeiling ? MinPitchCeiling : MinPitch, MaxPitch);
+				MinPitch, MaxPitch);
 
 			float speed = (position - _lastPosition).magnitude / Mathf.Max(dt, 0.001f);
 			_lastPosition = position;

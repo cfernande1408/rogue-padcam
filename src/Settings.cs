@@ -29,7 +29,7 @@ namespace RoguePadCam
 		public float TextScale = 1f;
 		public bool DirectControl = true;
 		public bool SolidWalls = true;
-		public int Ceilings; // 0 no, 1 los de sombra, 2 todo lo oculto
+		public bool CinematicEverywhere; // no = solo diálogos y escenas
 		public bool FarDraw;
 		public bool FakeCeiling;
 		public float CeilingHeight; // 0 = automática
@@ -42,10 +42,6 @@ namespace RoguePadCam
 			{
 				ToggleButton = R3;
 				HintShown = false; // vuelve a enseñar los controles, que han cambiado
-			}
-			if (Version < 4 && Ceilings == 1)
-			{
-				Ceilings = 0; // venía activado y enseñaba planchas negras junto a puertas y paredes
 			}
 			Version = 4;
 		}
@@ -63,7 +59,6 @@ namespace RoguePadCam
 			ShoulderHeight = Mathf.Clamp(ShoulderHeight, 0.8f, 2.6f);
 			ShoulderOffset = Mathf.Clamp(ShoulderOffset, -1f, 1f);
 			AutoFollow = Mathf.Clamp(AutoFollow, 0f, 180f);
-			Ceilings = Ceilings < 0 || Ceilings > 2 ? 0 : Ceilings;
 			Language = Language < 0 || Language > 2 ? 0 : Language;
 			CeilingHeight = CeilingHeight < 2.5f ? 0f : Mathf.Clamp(CeilingHeight, 3f, 30f);
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);

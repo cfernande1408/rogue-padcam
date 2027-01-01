@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 (testing)
+
+- Look up freely: the camera stays at its distance and tilts up instead of sinking into the floor
+- Cinematic Camera Controls now only takes dialogues and scenes, so the isometric view and combat stay as they were. Its menu entry can extend it to both
+- Removed Show ceilings, which brought up blocky panels
+
 ## 0.5.1 (testing)
 
 - Fixed: black panels covering walls next to doors. Show ceilings is now off by default
