@@ -103,6 +103,7 @@ namespace RoguePadCam
 				UpdateState(dt);
 				HandlePad(dt);
 				PartyBar.Tick(dt);
+				CinematicBridge.Tick();
 			}
 			catch (Exception ex)
 			{

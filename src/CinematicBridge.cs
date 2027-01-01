@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using UnityEngine;
 
 namespace RoguePadCam
 {
@@ -13,8 +14,15 @@ namespace RoguePadCam
 
 		private static MethodInfo _release;
 		private static bool _tried;
+		private static FieldInfo _shotTilt, _shotStart;
+		private static float _lastShot;
+		private static int _tiltFrame = -100;
+		private static bool _unsaved;
 
 		public static bool Attached { get; private set; }
+
+		/// Se puede inclinar su cámara en los diálogos con el mando.
+		public static bool CanTilt { get; private set; }
 
 		public static string Status
 		{
@@ -48,11 +56,69 @@ namespace RoguePadCam
 			harmony.Patch(usable.GetGetMethod(true), null, new HarmonyMethod(typeof(CinematicBridge).GetMethod("UsablePostfix")));
 			harmony.Patch(heldStill, null, new HarmonyMethod(typeof(CinematicBridge).GetMethod("HeldStillPostfix")));
 			Attached = true;
+			AttachTilt(harmony, director);
+		}
+
+		// En los diálogos su mando solo gira y hace zoom. La inclinación ya la tiene, pero para el ratón.
+		private static void AttachTilt(Harmony harmony, Type director)
+		{
+			Type stick = director.Assembly.GetType("CinematicCamera.Stick", false);
+			MethodInfo read = stick == null ? null : stick.GetMethod("Read", Any, null,
+				new[] { typeof(float), typeof(float), typeof(bool), typeof(bool) }, null);
+			MethodInfo talk = director.GetMethod("Talk", Any, null, new[] { typeof(float) }, null);
+			_shotTilt = director.GetField("shotTilt", Any);
+			_shotStart = director.GetField("shotStart", Any);
+			if (read == null || talk == null || _shotTilt == null || _shotStart == null)
+			{
+				Main.WriteLog("Cinematic Camera: tilt in dialogues is not available in this version", null);
+				return;
+			}
+			harmony.Patch(read, new HarmonyMethod(typeof(CinematicBridge).GetMethod("StickReadPrefix")));
+			harmony.Patch(talk, new HarmonyMethod(typeof(CinematicBridge).GetMethod("TalkPrefix")));
+			_lastShot = -1f;
+			CanTilt = true;
+		}
+
+		// __2 = R3 pulsado, __3 = en un diálogo. Leído como si no lo fuera, arriba y abajo inclinan en vez de hacer zoom.
+		public static void StickReadPrefix(bool __2, ref bool __3)
+		{
+			if (__2 && __3 && Main.Settings.DialogueTilts)
+			{
+				__3 = false;
+				_tiltFrame = Time.frameCount;
+			}
+		}
+
+		// Cada vez que cambia quien habla, su cámara olvida la inclinación: aquí se recuerda.
+		public static void TalkPrefix()
+		{
+			float shot = (float)_shotStart.GetValue(null);
+			if (shot != _lastShot)
+			{
+				_lastShot = shot;
+				_shotTilt.SetValue(null, Main.Settings.DialogueAngle);
+			}
+			else if (Time.frameCount - _tiltFrame <= 2)
+			{
+				Main.Settings.DialogueAngle = (float)_shotTilt.GetValue(null);
+				_unsaved = true;
+			}
+		}
+
+		/// Guarda el ángulo al soltar el stick, no en cada fotograma.
+		public static void Tick()
+		{
+			if (_unsaved && Time.frameCount - _tiltFrame > 30)
+			{
+				_unsaved = false;
+				Main.SaveSettings();
+			}
 		}
 
 		public static void Reset()
 		{
 			Attached = false;
+			CanTilt = false;
 			_tried = false;
 			_release = null;
 		}

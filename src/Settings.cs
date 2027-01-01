@@ -34,6 +34,8 @@ namespace RoguePadCam
 		public bool ShoulderView = true;
 		public float ShoulderDistance = 1.8f;
 		public float ShoulderSide = 0.5f;
+		public bool DialogueTilts = true; // R3 + arriba/abajo en diálogos: inclinar (no = zoom)
+		public float DialogueAngle;
 		public int PartyBar = 1; // retratos: 0 siempre, 1 se apartan si tapan un texto, 2 ocultos
 		public int Label = 1; // cartel con la cámara: 0 no, 1 al cambiar, 2 siempre
 		public bool HintShown;
@@ -64,6 +66,7 @@ namespace RoguePadCam
 			Language = Language < 0 || Language > 2 ? 0 : Language;
 			ShoulderDistance = Mathf.Clamp(ShoulderDistance, 1f, 3.5f);
 			ShoulderSide = Mathf.Clamp(ShoulderSide, -1f, 1f);
+			DialogueAngle = Mathf.Clamp(DialogueAngle, -12f, 56f);
 			PartyBar = PartyBar < 0 || PartyBar > 2 ? 1 : PartyBar;
 			Label = Label < 0 || Label > 2 ? 1 : Label;
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);

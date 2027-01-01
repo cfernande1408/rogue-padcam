@@ -34,6 +34,7 @@ Hold [b]R3[/b] to open a menu made for the right stick: up and down to choose, l
 [*][b]Stick:[/b] turn and vertical speed, inverted axes, deadzone, response curve, smoothing
 [*][b]Behaviour:[/b] follow while walking, return after combat, direct character control, wall collision, solid walls
 [*][b]Party portraits:[/b] step aside when they cover a floating text, always visible or hidden
+[*][b]Dialogues (with Cinematic Camera Controls):[/b] hold R3 and push up or down to tilt, or keep it as zoom; saved angle
 [*][b]Menu:[/b] mod button, language (English or Spanish), text size, reset to defaults
 [/list]
 

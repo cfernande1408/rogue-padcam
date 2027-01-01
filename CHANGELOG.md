@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.7 (testing)
+
+- With Cinematic Camera Controls: hold R3 and push up or down to tilt the camera in dialogues. The angle is remembered between speakers. An option brings back zoom
+
 ## 0.5.6 (testing)
 
 - Party portraits step aside when they cover a text over an object or character. They can also stay visible or hidden. Only in third person and shoulder views

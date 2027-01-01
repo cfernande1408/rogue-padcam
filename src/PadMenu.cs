@@ -107,6 +107,13 @@ namespace RoguePadCam
 				},
 				new Row
 				{
+					Name = Texts.T("R3 + up/down in dialogues", "R3 + arriba/abajo en diálogos"),
+					Show = s => !CinematicBridge.CanTilt ? "-" : s.DialogueTilts ? Texts.T("Tilt", "Inclinar") : "Zoom",
+					Change = (s, d) => s.DialogueTilts = !s.DialogueTilts
+				},
+				Num(Texts.T("Dialogue camera angle", "Ángulo en los diálogos"), "0", "°", 2f, s => s.DialogueAngle, (s, v) => s.DialogueAngle = v),
+				new Row
+				{
 					Name = Texts.T("Mod button", "Botón del mod"),
 					Show = s => ButtonName(s.ToggleButton),
 					Change = (s, d) => s.ToggleButton = Buttons[(ButtonIndex(s.ToggleButton) + d + Buttons.Length) % Buttons.Length]
@@ -290,7 +297,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.6", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.7", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{
