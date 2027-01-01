@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5 (testing)
+
+- Removed the made-up ceiling: it looked wrong in many rooms, so the camera shows the level as the game has it
+
 ## 0.5.4 (testing)
 
 - The made-up ceiling now covers the whole room with one of its floor tiles, instead of leaving loose pieces

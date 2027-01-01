@@ -313,7 +313,6 @@ namespace RoguePadCam
 				_calmTime = 0f;
 				_rig = instance;
 				UnitColliders.Clear();
-				FakeCeiling.Forget();
 				CinematicBridge.TryAttach(Main.Harmony);
 			}
 			if (!IsActive)
@@ -375,10 +374,6 @@ namespace RoguePadCam
 			rig.position = pivot + back * _distance - rigRotation * _cameraOffset;
 			HoldLens();
 			Scenery.Hold();
-			if (s.FakeCeiling)
-			{
-				FakeCeiling.Draw(position, pivot + back * _distance);
-			}
 		}
 
 		public static void HoldLens()

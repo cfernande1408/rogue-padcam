@@ -33,7 +33,6 @@ Hold [b]R3[/b] to open a menu made for the right stick: up and down to choose, l
 [*][b]Camera:[/b] distance, shoulder height, side offset, starting angle, field of view
 [*][b]Stick:[/b] turn and vertical speed, inverted axes, deadzone, response curve, smoothing
 [*][b]Behaviour:[/b] follow while walking, return after combat, direct character control, wall collision, solid walls
-[*][b]Scenery:[/b] made-up ceiling, with its pattern, height and brightness
 [*][b]Menu:[/b] mod button, language (English or Spanish), text size, reset to defaults
 [/list]
 
@@ -42,9 +41,6 @@ The camera keeps its own distance and never edits the game's zoom or its limits.
 
 [size=4][b]🏛️ Wall Collision & Solid Walls[/b][/size]
 The camera moves in when there is a wall behind you, and ignores your companions. Scenery close to the camera no longer dissolves either. Both can be turned off.
-
-[size=4][b]🧪 Made-Up Ceiling (Testing)[/b][/size]
-Levels are built to be seen from above, so many rooms have no roof. This option covers the gap at wall height with the room's own floor tiles, and lets you choose the pattern, height and brightness. It is [b]experimental and off by default[/b]: some rooms will look odd, and it makes no sense outdoors.
 
 [size=4][b]🐛 Bug Fixes[/b][/size]
 See the [b]Changelogs[/b] tab for everything that changed in each version.
@@ -88,7 +84,7 @@ With [b]Vortex[/b], install it, enable it and press [b]Deploy Mods[/b]. To insta
 
 [size=4][b]⚠️ Known Issues & Solutions[/b][/size]
 [list]
-[*][b]Black above the walls:[/b] levels are built to be seen from above, and many rooms have no roof. Try [b]Made-up ceiling[/b] in the menu.
+[*][b]Black above the walls:[/b] levels are built to be seen from above, and many rooms have no roof. The mod does not add one.
 [*][b]Camera too close indoors:[/b] turn off [b]Wall collision[/b].
 [/list]
 
