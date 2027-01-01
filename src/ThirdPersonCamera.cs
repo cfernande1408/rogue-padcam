@@ -176,6 +176,7 @@ namespace RoguePadCam
 			{
 				return;
 			}
+			CinematicBridge.TakeOver();
 			_yaw = character.eulerAngles.y;
 			_pitch = Main.Settings.Pitch;
 			_distance = Main.Settings.Distance;
@@ -269,6 +270,7 @@ namespace RoguePadCam
 				_rig = instance;
 				UnitColliders.Clear();
 				FakeCeiling.Forget();
+				CinematicBridge.TryAttach(Main.Harmony);
 			}
 			if (!IsActive)
 			{

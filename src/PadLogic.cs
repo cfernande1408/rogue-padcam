@@ -87,6 +87,10 @@ namespace RoguePadCam
 				_recentered = true;
 				return PadAction.Recenter;
 			}
+			if (_time >= ChordDelay && Math.Max(ax, ay) > ChordThreshold)
+			{
+				_used = true; // botón + stick es de otro (inclinar en Cinematic Camera): ni toque ni menú
+			}
 			Zooming = false;
 			if (!_used && _time >= HoldTime)
 			{

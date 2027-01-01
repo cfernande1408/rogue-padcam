@@ -11,7 +11,7 @@ intends. When they end, the third-person view comes back on its own.
 
 Every setting can be changed while you play, from a menu that you control with the right stick.
 
-> **Early version (0.4).** Made on and for a ROG Ally. The menu is in English and Spanish.
+> **Testing branch (0.5).** `main` has the version to use. Made on and for a ROG Ally. The menu is in English and Spanish.
 
 ![Third-person view of a shrine](docs/screenshots/shrine.jpg)
 
@@ -44,13 +44,21 @@ rotate / pan toggle; in combat it works as usual.
 
 ## Installation
 
-1. Download `RoguePadCam-0.4.2.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.5.0.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.
 
 Rogue Trader already includes Unity Mod Manager, so there is nothing else to install. Do not
-use it together with another camera mod.
+use it together with any other camera mod.
+
+## Works with
+
+- [Cinematic Camera Controls](https://www.nexusmods.com/warhammer40kroguetrader/mods/981) by
+  nublet088 (0.1.7 or 0.2.0): its camera handles the isometric view, dialogues, scenes and combat,
+  and Rogue PadCam handles third person. Both are found automatically, with nothing to set up.
+- [Living Faces](https://www.nexusmods.com/warhammer40kroguetrader/mods/982), by the same author,
+  brings those close-ups to life. Optional.
 
 ## Known issues
 
@@ -72,6 +80,7 @@ dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\commo
   Camera Controls (MIT), whose source was the reference for how the game's camera works.
 - wackyphill for [WrathCam](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1331),
   the Wrath of the Righteous mod where this one started.
+- nublet088 for Cinematic Camera Controls, and for agreeing to make both mods work together.
 - The Unity Mod Manager and Harmony teams.
 
 ## Licence

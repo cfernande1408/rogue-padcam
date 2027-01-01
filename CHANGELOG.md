@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (testing)
+
+- Works together with Cinematic Camera Controls by nublet088: third person is ours, dialogues, scenes, combat and the isometric view are theirs
+- Holding the button and pushing the stick in the isometric view no longer opens the menu
+
 ## 0.4.2
 
 - Made-up ceiling for rooms without a roof, with adjustable height. Still in testing, off by default

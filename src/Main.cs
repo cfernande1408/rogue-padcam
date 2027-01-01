@@ -21,6 +21,11 @@ namespace RoguePadCam
 		private static GameObject _driverObject;
 		private static UnityModManager.ModEntry _modEntry;
 
+		public static Harmony Harmony
+		{
+			get { return _harmony; }
+		}
+
 		public static Settings Settings { get; private set; } = new Settings();
 
 		/// Cada paso va protegido por separado: si uno falla, el resto del mod sigue funcionando
@@ -101,6 +106,7 @@ namespace RoguePadCam
 				if (_driverObject != null)
 				{
 					ThirdPersonCamera.Shutdown();
+					CinematicBridge.Reset();
 					Object.Destroy(_driverObject);
 					_driverObject = null;
 				}
@@ -136,7 +142,7 @@ namespace RoguePadCam
 		private static void OnGUI(UnityModManager.ModEntry modEntry)
 		{
 			string button = PadMenu.ButtonName(Settings.ToggleButton);
-			GUILayout.Label("Rogue PadCam 0.4.2: " + Texts.T(
+			GUILayout.Label("Rogue PadCam 0.5.0: " + Texts.T(
 				"hold " + button + " while playing to change the settings.",
 				"mantén " + button + " mientras juegas para cambiar los ajustes."), Array.Empty<GUILayoutOption>());
 			foreach (string error in Errors)

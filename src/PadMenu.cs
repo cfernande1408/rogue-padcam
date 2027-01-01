@@ -22,7 +22,7 @@ namespace RoguePadCam
 
 		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
 
-		private const float RowHeight = 37f;
+		private const float RowHeight = 36f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
 
@@ -120,6 +120,12 @@ namespace RoguePadCam
 					Name = Texts.T("Look for ceilings here", "Buscar techos aquí"),
 					Show = s => Scenery.LastReport,
 					Change = (s, d) => { if (d > 0) ThirdPersonCamera.ReportCeilings(); }
+				},
+				new Row
+				{
+					Name = "Cinematic Camera",
+					Show = s => CinematicBridge.Status,
+					Change = (s, d) => { }
 				},
 				new Row
 				{
@@ -257,7 +263,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.4.2", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.0", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{
