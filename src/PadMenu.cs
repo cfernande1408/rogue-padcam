@@ -20,9 +20,10 @@ namespace RoguePadCam
 
 		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
 
-		private const float RowHeight = 38f;
+		private const float RowHeight = 34f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
+		private const float LabelTime = 2f;
 
 		public static PadMenu Instance;
 		public static bool IsOpen { get; private set; }
@@ -31,6 +32,7 @@ namespace RoguePadCam
 		private Row[] _rows;
 		private int _selected;
 		private float _hintLeft;
+		private float _labelLeft;
 		private GUIStyle _left;
 		private GUIStyle _right;
 		private GUIStyle _center;
@@ -84,6 +86,9 @@ namespace RoguePadCam
 				Num(Texts.T("Field of view", "Campo de visión"), "0", "°", 1f, s => s.Fov, (s, v) => s.Fov = v),
 				Num(Texts.T("Turn speed", "Velocidad de giro"), "0", "", 10f, s => s.RotateSpeed, (s, v) => s.RotateSpeed = v),
 				Num(Texts.T("Vertical speed", "Velocidad vertical"), "0", "", 5f, s => s.PitchSpeed, (s, v) => s.PitchSpeed = v),
+				Flag(Texts.T("Shoulder camera", "Cámara al hombro"), s => s.ShoulderView, (s, v) => s.ShoulderView = v),
+				Num(Texts.T("Shoulder camera distance", "Distancia al hombro"), "0.0", " m", 0.1f, s => s.ShoulderDistance, (s, v) => s.ShoulderDistance = v),
+				Num(Texts.T("Shoulder camera side", "Lado del hombro"), "0.0", " m", 0.1f, s => s.ShoulderSide, (s, v) => s.ShoulderSide = v),
 				Flag(Texts.T("Invert horizontal", "Invertir horizontal"), s => s.InvertX, (s, v) => s.InvertX = v),
 				Flag(Texts.T("Invert vertical", "Invertir vertical"), s => s.InvertY, (s, v) => s.InvertY = v),
 				Num(Texts.T("Deadzone", "Zona muerta"), "0.00", "", 0.01f, s => s.Deadzone, (s, v) => s.Deadzone = v),
@@ -121,6 +126,12 @@ namespace RoguePadCam
 				},
 				new Row
 				{
+					Name = Texts.T("Show camera name", "Mostrar nombre de la cámara"),
+					Show = s => s.Label == 0 ? "No" : s.Label == 1 ? Texts.T("When it changes", "Al cambiar") : Texts.T("Always", "Siempre"),
+					Change = (s, d) => s.Label = (s.Label + d + 3) % 3
+				},
+				new Row
+				{
 					Name = Texts.T("Language", "Idioma"),
 					Show = s => LanguageNames[s.Language],
 					Change = (s, d) => { s.Language = (s.Language + d + 3) % 3; BuildRows(); }
@@ -149,7 +160,6 @@ namespace RoguePadCam
 				return;
 			}
 			IsOpen = false;
-			enabled = false;
 			Main.SaveSettings();
 		}
 
@@ -163,6 +173,37 @@ namespace RoguePadCam
 			Main.SaveSettings();
 			_hintLeft = HintTime;
 			enabled = true;
+		}
+
+		public void ShowLabel()
+		{
+			if (Main.Settings.Label == 1)
+			{
+				_labelLeft = LabelTime;
+				enabled = true;
+			}
+		}
+
+		public void KeepLabel()
+		{
+			if (Main.Settings.Label == 2)
+			{
+				enabled = true;
+			}
+		}
+
+		private void DrawLabel(float w, float h)
+		{
+			bool always = Main.Settings.Label == 2;
+			string name = always || (Main.Settings.Label == 1 && _labelLeft > 0f) ? ThirdPersonCamera.CurrentName : null;
+			if (name == null)
+			{
+				return;
+			}
+			// Fija en la esquina; al cambiar, centrada bajo los retratos.
+			Rect box = always ? new Rect(30f, 30f, 330f, 46f) : new Rect((w - 420f) / 2f, h * 0.2f, 420f, 56f);
+			Fill(box, new Color(0f, 0f, 0f, always ? 0.55f : 0.8f));
+			GUI.Label(box, name, _center);
 		}
 
 		private void OnDestroy()
@@ -190,7 +231,8 @@ namespace RoguePadCam
 			if (!IsOpen)
 			{
 				_hintLeft -= Time.unscaledDeltaTime;
-				if (_hintLeft <= 0f)
+				_labelLeft -= Time.unscaledDeltaTime;
+				if (_hintLeft <= 0f && _labelLeft <= 0f && Main.Settings.Label != 2)
 				{
 					enabled = false;
 				}
@@ -200,7 +242,7 @@ namespace RoguePadCam
 		private GUIStyle Style(TextAnchor anchor)
 		{
 			GUIStyle style = new GUIStyle(GUI.skin.label);
-			style.fontSize = 26;
+			style.fontSize = 25;
 			style.alignment = anchor;
 			style.wordWrap = false;
 			style.normal.textColor = Color.white;
@@ -237,6 +279,12 @@ namespace RoguePadCam
 			float w = Screen.width / scale, h = Screen.height / scale;
 			if (!IsOpen)
 			{
+				DrawLabel(w, h);
+				if (_hintLeft <= 0f)
+				{
+					GUI.matrix = old;
+					return;
+				}
 				Rect hint = new Rect((w - 1240f) / 2f, h * 0.12f, 1240f, 60f);
 				Fill(hint, new Color(0f, 0f, 0f, 0.8f));
 				GUI.Label(hint, Texts.T(
@@ -249,7 +297,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.2", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.3", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

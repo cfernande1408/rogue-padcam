@@ -34,6 +34,10 @@ namespace RoguePadCam
 		public bool FakeCeiling;
 		public float CeilingHeight; // 0 = automática
 		public int Language; // 0 automático, 1 inglés, 2 español
+		public bool ShoulderView = true;
+		public float ShoulderDistance = 1.8f;
+		public float ShoulderSide = 0.5f;
+		public int Label = 1; // cartel con la cámara: 0 no, 1 al cambiar, 2 siempre
 		public bool HintShown;
 
 		public void Migrate()
@@ -61,6 +65,9 @@ namespace RoguePadCam
 			AutoFollow = Mathf.Clamp(AutoFollow, 0f, 180f);
 			Language = Language < 0 || Language > 2 ? 0 : Language;
 			CeilingHeight = CeilingHeight < 2.5f ? 0f : Mathf.Clamp(CeilingHeight, 3f, 30f);
+			ShoulderDistance = Mathf.Clamp(ShoulderDistance, 1f, 3.5f);
+			ShoulderSide = Mathf.Clamp(ShoulderSide, -1f, 1f);
+			Label = Label < 0 || Label > 2 ? 1 : Label;
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);
 			if (PadMenu.ButtonIndex(ToggleButton) < 0)
 			{

@@ -9,7 +9,7 @@ Click [b]R3[/b] to drop behind your character and look around with the right sti
 
 [b]IMPORTANT:[/b] while exploring, [b]R3[/b] replaces the game's own rotate / pan toggle. In combat it works as usual, and you can move the mod to another button in the menu.
 
-Click again whenever you want the isometric view back. It returns exactly as the game left it.
+Click again for a close over-the-shoulder camera, and once more for the isometric view, which returns exactly as the game left it. A label tells you which one you are in.
 
 [size=4][b]🏃 Follow While Walking[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/confessor.jpg[/img][/center]
@@ -51,7 +51,7 @@ See the [b]Changelogs[/b] tab for everything that changed in each version.
 
 [size=4][b]🎮 Controls & Keybindings[/b][/size]
 [list]
-[*][b]Click R3:[/b] switch between isometric and third person
+[*][b]Click R3:[/b] next view: isometric, third person, over the shoulder
 [*][b]Hold R3 + right stick:[/b] up / down for distance, left / right to centre the camera behind you
 [*][b]Hold R3:[/b] open the settings menu, then click to save and close
 [/list]

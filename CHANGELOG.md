@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 (testing)
+
+- New over-the-shoulder camera. The button now goes isometric, third person, shoulder
+- A label names the camera when you change it, or all the time if you prefer
+
 ## 0.5.2 (testing)
 
 - Look up freely: the camera stays at its distance and tilts up instead of sinking into the floor

@@ -8,6 +8,8 @@ namespace RoguePadCam
 	///  1. antes de que el juego mueva su cámara, se le devuelve la suya (BeforeRig);
 	///  2. después, se coloca la nuestra solo para dibujar (AfterRig).
 	/// Así el juego nunca ve cambios raros y su zoom queda intacto al volver.
+	public enum View { Isometric, ThirdPerson, Shoulder }
+
 	public class ThirdPersonCamera : MonoBehaviour
 	{
 		private const float NearClip = 0.1f;
@@ -28,7 +30,8 @@ namespace RoguePadCam
 		private static readonly RaycastHit[] Hits = new RaycastHit[64];
 		private static readonly Dictionary<int, bool> UnitColliders = new Dictionary<int, bool>();
 
-		private static bool _wanted;    // lo que ha elegido el jugador
+		private static View _view;      // lo que ha elegido el jugador
+		private static float _side;
 		private static bool _allowed;   // si ahora mismo se puede
 		private static float _calmTime;
 		private static object _rig;
@@ -54,6 +57,33 @@ namespace RoguePadCam
 		public static bool InPlay
 		{
 			get { return !GameApi.InScene; }
+		}
+
+		private static float WantedDistance
+		{
+			get { return _view == View.Shoulder ? Main.Settings.ShoulderDistance : Main.Settings.Distance; }
+		}
+
+		private static float WantedSide
+		{
+			get { return _view == View.Shoulder ? Main.Settings.ShoulderSide : Main.Settings.ShoulderOffset; }
+		}
+
+		/// Nombre de la cámara que se está viendo, o null si manda un menú o un mapa.
+		public static string CurrentName
+		{
+			get
+			{
+				if (IsActive)
+				{
+					return _view == View.Shoulder ? Texts.T("Over the shoulder", "Al hombro") : Texts.T("Third person", "Tercera persona");
+				}
+				if (GameApi.InScene)
+				{
+					return CinematicBridge.Attached ? "Cinematic Camera" : null;
+				}
+				return _allowed || GameApi.InCombat ? Texts.T("Isometric", "Isométrica") : null;
+			}
 		}
 
 		public static bool OwnsClick
@@ -85,7 +115,11 @@ namespace RoguePadCam
 			bool combat = GameApi.InCombat;
 			if (combat && !Main.Settings.ReturnAfterCombat)
 			{
-				_wanted = false;
+				_view = View.Isometric;
+			}
+			else if (_view == View.Shoulder && !Main.Settings.ShoulderView)
+			{
+				_view = View.ThirdPerson;
 			}
 			Component rig = _rig as Component;
 			_allowed = rig != null && !combat && GameApi.Exploring(_rig) && GameApi.Character != null;
@@ -100,7 +134,7 @@ namespace RoguePadCam
 				GameApi.UseRotateMode(); // sin el R3 del juego no habría forma de salir del modo desplazar
 			}
 			_calmTime += dt;
-			if (_wanted && !IsActive && _calmTime >= ReturnDelay)
+			if (_view != View.Isometric && !IsActive && _calmTime >= ReturnDelay)
 			{
 				Activate();
 			}
@@ -112,6 +146,10 @@ namespace RoguePadCam
 			if (PadMenu.IsOpen && !_allowed)
 			{
 				menu.Close();
+			}
+			if (menu != null)
+			{
+				menu.KeepLabel();
 			}
 			Vector2 stick = Patches.Stick;
 			bool pressed = Input.GetKey((KeyCode)Main.Settings.ToggleButton);
@@ -146,7 +184,14 @@ namespace RoguePadCam
 			}
 			if (Gesture.Zooming)
 			{
-				Main.Settings.Distance = Mathf.Clamp(Main.Settings.Distance - stick.y * ZoomSpeed * dt, 2f, 10f);
+				if (_view == View.Shoulder)
+				{
+					Main.Settings.ShoulderDistance = Mathf.Clamp(Main.Settings.ShoulderDistance - stick.y * 2f * dt, 1f, 3.5f);
+				}
+				else
+				{
+					Main.Settings.Distance = Mathf.Clamp(Main.Settings.Distance - stick.y * ZoomSpeed * dt, 2f, 10f);
+				}
 			}
 			else if (wasZooming)
 			{
@@ -156,10 +201,15 @@ namespace RoguePadCam
 
 		private static void Toggle()
 		{
-			_wanted = !_wanted;
-			if (_wanted)
+			_view = _view == View.Isometric ? View.ThirdPerson
+				: _view == View.ThirdPerson && Main.Settings.ShoulderView ? View.Shoulder : View.Isometric;
+			if (PadMenu.Instance != null)
 			{
-				Activate();
+				PadMenu.Instance.ShowLabel();
+			}
+			if (_view != View.Isometric)
+			{
+				Activate(); // entre tercera persona y hombro ya está activa: solo se desliza
 				return;
 			}
 			Transform character = GameApi.Character;
@@ -185,7 +235,8 @@ namespace RoguePadCam
 			CinematicBridge.TakeOver();
 			_yaw = character.eulerAngles.y;
 			_pitch = Main.Settings.Pitch;
-			_distance = Main.Settings.Distance;
+			_distance = WantedDistance;
+			_side = WantedSide;
 			_lastPosition = character.position;
 			_lookX = 0f;
 			_lookY = 0f;
@@ -240,7 +291,7 @@ namespace RoguePadCam
 
 		public static void Shutdown()
 		{
-			_wanted = false;
+			_view = View.Isometric;
 			Deactivate();
 		}
 
@@ -302,14 +353,15 @@ namespace RoguePadCam
 
 			Vector3 pivot = position + Vector3.up * s.ShoulderHeight;
 			Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
-			if (Mathf.Abs(s.ShoulderOffset) > 0.01f)
+			_side += (WantedSide - _side) * (1f - Mathf.Exp(-PullInRate * dt));
+			if (Mathf.Abs(_side) > 0.01f)
 			{
-				Vector3 side = rotation * Vector3.right * Mathf.Sign(s.ShoulderOffset);
-				float offset = Mathf.Abs(s.ShoulderOffset);
+				Vector3 side = rotation * Vector3.right * Mathf.Sign(_side);
+				float offset = Mathf.Abs(_side);
 				pivot = pivot + side * (s.Collision ? FreeDistance(pivot, side, offset, 0f) : offset);
 			}
 			Vector3 back = Quaternion.Euler(Mathf.Max(_pitch, MinOrbit), _yaw, 0f) * Vector3.back;
-			float wanted = s.Collision ? FreeDistance(pivot, back, s.Distance, MinCollisionDistance) : s.Distance;
+			float wanted = s.Collision ? FreeDistance(pivot, back, WantedDistance, MinCollisionDistance) : WantedDistance;
 			_distance += (wanted - _distance) * (1f - Mathf.Exp(-(wanted < _distance ? PullInRate : PullOutRate) * dt));
 
 			Transform rig = ((Component)instance).transform;

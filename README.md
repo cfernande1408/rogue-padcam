@@ -24,7 +24,7 @@ Every setting can be changed while you play, from a menu that you control with t
 
 | Input | Action |
 | --- | --- |
-| Click **R3** | Switch between isometric and third person |
+| Click **R3** | Next view: isometric, third person, over the shoulder |
 | **Right stick** | Look around |
 | Hold **R3** + stick up / down | Camera distance |
 | Hold **R3** + stick left / right | Centre the camera behind the character |
@@ -45,7 +45,7 @@ rotate / pan toggle; in combat it works as usual.
 
 ## Installation
 
-1. Download `RoguePadCam-0.5.2.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.5.3.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.
