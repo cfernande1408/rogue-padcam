@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4 (testing)
+
+- The made-up ceiling now covers the whole room with one of its floor tiles, instead of leaving loose pieces
+- Choose its pattern and brightness in the menu
+- Removed Draw further away, which made no difference
+
 ## 0.5.3 (testing)
 
 - New over-the-shoulder camera. The button now goes isometric, third person, shoulder

@@ -33,7 +33,7 @@ Hold [b]R3[/b] to open a menu made for the right stick: up and down to choose, l
 [*][b]Camera:[/b] distance, shoulder height, side offset, starting angle, field of view
 [*][b]Stick:[/b] turn and vertical speed, inverted axes, deadzone, response curve, smoothing
 [*][b]Behaviour:[/b] follow while walking, return after combat, direct character control, wall collision, solid walls
-[*][b]Scenery:[/b] made-up ceiling and draw distance
+[*][b]Scenery:[/b] made-up ceiling, with its pattern, height and brightness
 [*][b]Menu:[/b] mod button, language (English or Spanish), text size, reset to defaults
 [/list]
 
@@ -44,7 +44,7 @@ The camera keeps its own distance and never edits the game's zoom or its limits.
 The camera moves in when there is a wall behind you, and ignores your companions. Scenery close to the camera no longer dissolves either. Both can be turned off.
 
 [size=4][b]🧪 Made-Up Ceiling (Testing)[/b][/size]
-Levels are built to be seen from above, so many rooms have no roof. This option mirrors the floor at wall height to fill the gap, using the game's own materials. It is [b]experimental and off by default[/b]: some rooms will look odd, and it makes no sense outdoors.
+Levels are built to be seen from above, so many rooms have no roof. This option covers the gap at wall height with the room's own floor tiles, and lets you choose the pattern, height and brightness. It is [b]experimental and off by default[/b]: some rooms will look odd, and it makes no sense outdoors.
 
 [size=4][b]🐛 Bug Fixes[/b][/size]
 See the [b]Changelogs[/b] tab for everything that changed in each version.

@@ -13,7 +13,6 @@ namespace RoguePadCam
 	public class ThirdPersonCamera : MonoBehaviour
 	{
 		private const float NearClip = 0.1f;
-		private const float FarClip = 1000f;
 		private const float MinPitch = -45f;
 		private const float MinOrbit = -5f; // a partir de aquí la cámara no baja más: solo mira hacia arriba
 		private const float MaxPitch = 60f;
@@ -386,8 +385,7 @@ namespace RoguePadCam
 		{
 			if (IsActive && _lensSaved)
 			{
-				GameApi.WriteLens(_rig, Main.Settings.Fov, NearClip,
-					Main.Settings.FarDraw ? Mathf.Max(_savedFar, FarClip) : _savedFar);
+				GameApi.WriteLens(_rig, Main.Settings.Fov, NearClip, _savedFar);
 			}
 		}
 

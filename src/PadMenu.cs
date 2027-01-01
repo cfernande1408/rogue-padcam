@@ -20,7 +20,7 @@ namespace RoguePadCam
 
 		private static readonly string[] LanguageNames = { "Auto", "English", "Español" };
 
-		private const float RowHeight = 34f;
+		private const float RowHeight = 33f;
 		private const float Width = 860f;
 		private const float HintTime = 7f;
 		private const float LabelTime = 2f;
@@ -107,11 +107,17 @@ namespace RoguePadCam
 				},
 				new Row
 				{
+					Name = Texts.T("Made-up ceiling pattern", "Dibujo del techo inventado"),
+					Show = s => FakeCeiling.PatternStatus,
+					Change = (s, d) => FakeCeiling.NextPattern(d)
+				},
+				Num(Texts.T("Made-up ceiling brightness", "Brillo del techo inventado"), "0.0", "", 0.1f, s => s.CeilingBrightness, (s, v) => s.CeilingBrightness = v),
+				new Row
+				{
 					Name = Texts.T("Made-up ceiling height", "Altura del techo inventado"),
 					Show = s => s.CeilingHeight > 0f ? s.CeilingHeight.ToString("0") + " m" : Texts.T("Automatic", "Automática"),
 					Change = (s, d) => s.CeilingHeight = s.CeilingHeight > 0f ? s.CeilingHeight + d : (d > 0 ? 3f : 0f)
 				},
-				Flag(Texts.T("Draw further away", "Dibujar más lejos"), s => s.FarDraw, (s, v) => s.FarDraw = v),
 				new Row
 				{
 					Name = "Cinematic Camera",
@@ -297,7 +303,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.3", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.4", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

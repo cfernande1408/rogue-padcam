@@ -30,8 +30,9 @@ namespace RoguePadCam
 		public bool DirectControl = true;
 		public bool SolidWalls = true;
 		public bool CinematicEverywhere; // no = solo diálogos y escenas
-		public bool FarDraw;
 		public bool FakeCeiling;
+		public int CeilingPattern;
+		public float CeilingBrightness = 0.5f;
 		public float CeilingHeight; // 0 = automática
 		public int Language; // 0 automático, 1 inglés, 2 español
 		public bool ShoulderView = true;
@@ -68,6 +69,8 @@ namespace RoguePadCam
 			ShoulderDistance = Mathf.Clamp(ShoulderDistance, 1f, 3.5f);
 			ShoulderSide = Mathf.Clamp(ShoulderSide, -1f, 1f);
 			Label = Label < 0 || Label > 2 ? 1 : Label;
+			CeilingPattern = Mathf.Max(0, CeilingPattern);
+			CeilingBrightness = Mathf.Clamp(CeilingBrightness, 0.1f, 1f);
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);
 			if (PadMenu.ButtonIndex(ToggleButton) < 0)
 			{
