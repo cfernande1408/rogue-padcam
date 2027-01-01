@@ -14,6 +14,9 @@ namespace RoguePadCam
 		public static readonly List<string> Missing = new List<string>();
 
 		public static Type WallFader;
+		public static MethodInfo PartyBarHide;
+		private static Type _textBox;
+		private static MemberInfo _textModel, _textActive, _textActiveValue, _textArea;
 		public static MethodInfo RigUpdate, RigScreenBasis, RigWorldToViewport, TickZoom, RightStick, RotateToggle;
 
 		private static MemberInfo _gameInstance, _mode, _player, _inCombat, _selection, _firstSelected, _mainCharacter, _rotateMode;
@@ -92,6 +95,12 @@ namespace RoguePadCam
 			RotateToggle = NeedMethod(Find("Kingmaker.Code.UI.MVVM.View.SurfaceCombat.Console.SurfaceHUDConsoleView"), "ChangeCameraRotateMode", null);
 			_layerInstance = Need(layer, "Instance");
 			_switchCursor = NeedMethod(layer, "SwitchCursorEnabled", Type.EmptyTypes);
+			PartyBarHide = NeedMethod(Find("Kingmaker.Code.UI.MVVM.View.Party.Console.PartyConsoleView"), "HideAnimation", new[] { typeof(bool) });
+			_textBox = Find("Kingmaker.Code.UI.MVVM.View.Overtips.CommonOvertipParts.OvertipBarkBlockView");
+			_textModel = Need(_textBox, "ViewModel");
+			_textActive = Need(TypeOf(_textModel), "IsBarkActive");
+			_textActiveValue = Need(TypeOf(_textActive), "Value");
+			_textArea = Need(_textBox, "m_BarkContainer");
 			_cursorEnabled = Member(layer, "CursorEnabled") ?? Need(layer, "m_CursorEnabled");
 		}
 
@@ -215,6 +224,34 @@ namespace RoguePadCam
 		private static object Game
 		{
 			get { return Get(_gameInstance, null); }
+		}
+
+		public static void HidePartyBar(object bar, bool hide)
+		{
+			if (PartyBarHide != null)
+			{
+				PartyBarHide.Invoke(bar, new object[] { hide });
+			}
+		}
+
+		/// Cajas de los textos que flotan ahora sobre objetos y personajes.
+		public static IEnumerable<RectTransform> ActiveTexts()
+		{
+			if (_textBox == null)
+			{
+				yield break;
+			}
+			foreach (UnityEngine.Object box in UnityEngine.Object.FindObjectsOfType(_textBox))
+			{
+				if (True(_textActiveValue, Get(_textActive, Get(_textModel, box))))
+				{
+					RectTransform area = Get(_textArea, box) as RectTransform;
+					if (area != null)
+					{
+						yield return area;
+					}
+				}
+			}
 		}
 
 		public static bool InCombat

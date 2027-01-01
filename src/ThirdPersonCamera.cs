@@ -102,6 +102,7 @@ namespace RoguePadCam
 				float dt = Time.unscaledDeltaTime;
 				UpdateState(dt);
 				HandlePad(dt);
+				PartyBar.Tick(dt);
 			}
 			catch (Exception ex)
 			{
@@ -292,6 +293,7 @@ namespace RoguePadCam
 		{
 			_view = View.Isometric;
 			Deactivate();
+			PartyBar.Release();
 		}
 
 		private static void RestoreRig()

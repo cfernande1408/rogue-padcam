@@ -41,6 +41,11 @@ namespace RoguePadCam
 			return !ThirdPersonCamera.OwnsClick;
 		}
 
+		public static void PartyBarPrefix(object __instance, ref bool __0)
+		{
+			PartyBar.OnGameHides(__instance, ref __0);
+		}
+
 		public static void RigPrefix(object __instance)
 		{
 			try

@@ -40,11 +40,12 @@ rotate / pan toggle; in combat it works as usual.
 - **Follow while walking**: the camera turns with you, so you can play almost one-handed
 - **Wall collision**: the camera moves in instead of going through walls
 - **Solid walls**: stops the game from dissolving scenery close to the camera
+- **Party portraits**: they step aside when they cover a floating text, or stay always visible or hidden
 - **Language**: English or Spanish
 
 ## Installation
 
-1. Download `RoguePadCam-0.5.5.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
+1. Download `RoguePadCam-0.5.6.zip` from [Releases](https://github.com/cfernande1408/rogue-padcam/releases).
 2. Install it with Vortex, or unzip it into
    `%USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\`
 3. Start the game and choose to play with a controller.

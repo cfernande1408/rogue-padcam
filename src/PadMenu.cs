@@ -119,6 +119,12 @@ namespace RoguePadCam
 				},
 				new Row
 				{
+					Name = Texts.T("Party portraits", "Retratos del grupo"),
+					Show = s => PartyBar.Status,
+					Change = (s, d) => s.PartyBar = (s.PartyBar + d + 3) % 3
+				},
+				new Row
+				{
 					Name = Texts.T("Language", "Idioma"),
 					Show = s => LanguageNames[s.Language],
 					Change = (s, d) => { s.Language = (s.Language + d + 3) % 3; BuildRows(); }
@@ -284,7 +290,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.5", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.6", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{

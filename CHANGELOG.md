@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.6 (testing)
+
+- Party portraits step aside when they cover a text over an object or character. They can also stay visible or hidden. Only in third person and shoulder views
+
 ## 0.5.5 (testing)
 
 - Removed the made-up ceiling: it looked wrong in many rooms, so the camera shows the level as the game has it

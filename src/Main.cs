@@ -73,6 +73,7 @@ namespace RoguePadCam
 			Patch(GameApi.RigWorldToViewport, null, "ViewportPostfix");
 			Patch(GameApi.TickZoom, null, "ZoomPostfix");
 			Patch(GameApi.RotateToggle, "RotateTogglePrefix", null);
+			Patch(GameApi.PartyBarHide, "PartyBarPrefix", null);
 			Patches.StickHooked = Patch(GameApi.RightStick, "StickPrefix", null);
 			foreach (string name in GameApi.Missing)
 			{
@@ -142,7 +143,7 @@ namespace RoguePadCam
 		private static void OnGUI(UnityModManager.ModEntry modEntry)
 		{
 			string button = PadMenu.ButtonName(Settings.ToggleButton);
-			GUILayout.Label("Rogue PadCam 0.5.5: " + Texts.T(
+			GUILayout.Label("Rogue PadCam 0.5.6: " + Texts.T(
 				"hold " + button + " while playing to change the settings.",
 				"mantén " + button + " mientras juegas para cambiar los ajustes."), Array.Empty<GUILayoutOption>());
 			foreach (string error in Errors)
