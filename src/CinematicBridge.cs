@@ -12,6 +12,12 @@ namespace RoguePadCam
 	{
 		private const BindingFlags Any = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
+		// Valores de Settings.CinematicUse.
+		public const int DialoguesAndScenes = 0;
+		public const int OnlyDialogues = 1;
+		public const int Everywhere = 2;
+		public const int Nowhere = 3;
+
 		private static MethodInfo _release;
 		private static bool _tried;
 		private static FieldInfo _shotTilt, _shotStart;
@@ -26,9 +32,35 @@ namespace RoguePadCam
 
 		public static string Status
 		{
-			get { return !Attached ? Texts.T("Not found", "No detectada")
-					: Main.Settings.CinematicEverywhere ? Texts.T("Everywhere but third person", "Todo menos 3ª persona")
-					: Texts.T("Dialogues and scenes", "Diálogos y escenas"); }
+			get
+			{
+				if (!Attached)
+				{
+					return Texts.T("Not found", "No detectada");
+				}
+				switch (Main.Settings.CinematicUse)
+				{
+					case OnlyDialogues: return Texts.T("Only dialogues", "Solo diálogos");
+					case Everywhere: return Texts.T("Everywhere but third person", "Todo menos 3ª persona");
+					case Nowhere: return "No";
+					default: return Texts.T("Dialogues and scenes", "Diálogos y escenas");
+				}
+			}
+		}
+
+		/// Si le toca a su cámara ahora mismo. Si no, manda la del juego.
+		public static bool HasTurn
+		{
+			get
+			{
+				switch (Main.Settings.CinematicUse)
+				{
+					case OnlyDialogues: return GameApi.InScene && !GameApi.InCutscene;
+					case Everywhere: return true;
+					case Nowhere: return false;
+					default: return GameApi.InScene;
+				}
+			}
 		}
 
 		/// Se llama con una partida en marcha, cuando ya están cargados todos los mods.
@@ -134,7 +166,7 @@ namespace RoguePadCam
 
 		public static void UsablePostfix(ref bool __result)
 		{
-			if (__result && (ThirdPersonCamera.IsActive || (!Main.Settings.CinematicEverywhere && ThirdPersonCamera.InPlay)))
+			if (__result && (ThirdPersonCamera.IsActive || !HasTurn))
 			{
 				__result = false;
 			}

@@ -61,12 +61,6 @@ namespace RoguePadCam
 
 		public static bool IsActive { get; private set; }
 
-		/// Exploración o combate: todo lo que no es un diálogo o una escena.
-		public static bool InPlay
-		{
-			get { return !GameApi.InScene; }
-		}
-
 		private static float WantedDistance
 		{
 			get { return _view == View.Shoulder ? Main.Settings.ShoulderDistance : Main.Settings.Distance; }
@@ -88,7 +82,7 @@ namespace RoguePadCam
 				}
 				if (GameApi.InScene)
 				{
-					return CinematicBridge.Attached ? "Cinematic Camera" : null;
+					return CinematicBridge.Attached && CinematicBridge.HasTurn ? "Cinematic Camera" : null;
 				}
 				return _allowed || GameApi.InCombat ? Texts.T("Isometric", "Isométrica") : null;
 			}

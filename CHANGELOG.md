@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.9 (testing)
+
+- Choose when Cinematic Camera Controls takes the camera: dialogues and scenes, only dialogues, everywhere but third person, or never
+
 ## 0.5.8 (testing)
 
 - Fixed: the view kept switching between isometric and third person during actions made of several short scenes, such as levers. It now waits until the whole action ends

@@ -103,7 +103,7 @@ namespace RoguePadCam
 				{
 					Name = "Cinematic Camera",
 					Show = s => CinematicBridge.Status,
-					Change = (s, d) => { if (CinematicBridge.Attached) s.CinematicEverywhere = !s.CinematicEverywhere; }
+					Change = (s, d) => { if (CinematicBridge.Attached) s.CinematicUse = (s.CinematicUse + d + 4) % 4; }
 				},
 				new Row
 				{
@@ -297,7 +297,7 @@ namespace RoguePadCam
 			Rect panel = new Rect(30f, (h - height) / 2f, Width, height);
 			Fill(panel, new Color(0f, 0f, 0f, 0.85f));
 			float y = panel.y + 10f;
-			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.8", _center);
+			GUI.Label(new Rect(panel.x, y, Width, RowHeight), "Rogue PadCam 0.5.9", _center);
 			y += RowHeight;
 			for (int i = 0; i < _rows.Length; i++, y += RowHeight)
 			{
