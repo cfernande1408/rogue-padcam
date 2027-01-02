@@ -20,7 +20,7 @@ The mod steps aside for combat, dialogues, cutscenes and maps, so you see them a
 
 [size=4][b]🎬 Works With Cinematic Camera[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/dialogue.jpg[/img][/center]
-Install [url=https://www.nexusmods.com/warhammer40kroguetrader/mods/981][b]Cinematic Camera Controls[/b][/url] by nublet088 next to this mod and they share the camera: theirs takes dialogues and scenes, and third person stays here. They find each other on their own, and the menu lets you choose: dialogues and scenes, only dialogues, everywhere but third person, or never. In dialogues, push the right stick sideways to turn, or hold it in and push up or down to tilt.
+Install [url=https://www.nexusmods.com/warhammer40kroguetrader/mods/981][b]Cinematic Camera Controls[/b][/url] by nublet088 next to this mod and they share the camera: theirs takes dialogues and scenes, and third person stays here. They find each other on their own, and the menu lets you choose: dialogues and scenes, everywhere but third person, or never. Click R3 during a scene to switch between close, over the shoulder and isometric. In dialogues, push the right stick sideways to turn, or hold it in and push up or down to tilt.
 
 [size=4][b]🎨 Camera Settings[/b][/size]
 [center][img]https://raw.githubusercontent.com/cfernande1408/rogue-padcam/main/docs/screenshots/altar.jpg[/img][/center]

@@ -27,6 +27,9 @@ namespace RoguePadCam
 		private const float SceneReturnDelay = 1.5f;
 		private const float MaxReturnDelay = 6f;
 		private const float SettledAfter = 8f;
+		private const float SceneNear = 12f;
+		private const float SceneFar = 16f;
+		private const float AimSpeed = 140f;
 		private const int RaycastLayers = -5; // todas menos "Ignore Raycast"
 
 		private static readonly ButtonGesture Gesture = new ButtonGesture();
@@ -42,6 +45,9 @@ namespace RoguePadCam
 		private static float _activeTime;
 		private static bool _inCutscene;
 		private static bool _backFromScene;
+		private static bool _inScene;        // hay una escena en marcha, a pie
+		private static bool _sceneShoulder;  // la escena (y sus pausas) se ve al hombro
+		private static float _aimWait;       // segundos sin apuntar solo, tras mover el stick
 		private static object _rig;
 		private static bool _switchedCursor;
 
@@ -61,14 +67,19 @@ namespace RoguePadCam
 
 		public static bool IsActive { get; private set; }
 
+		private static View Shown
+		{
+			get { return _sceneShoulder ? View.Shoulder : _view; }
+		}
+
 		private static float WantedDistance
 		{
-			get { return _view == View.Shoulder ? Main.Settings.ShoulderDistance : Main.Settings.Distance; }
+			get { return Shown == View.Shoulder ? Main.Settings.ShoulderDistance : Main.Settings.Distance; }
 		}
 
 		private static float WantedSide
 		{
-			get { return _view == View.Shoulder ? Main.Settings.ShoulderSide : Main.Settings.ShoulderOffset; }
+			get { return Shown == View.Shoulder ? Main.Settings.ShoulderSide : Main.Settings.ShoulderOffset; }
 		}
 
 		/// Nombre de la cámara que se está viendo, o null si manda un menú o un mapa.
@@ -78,11 +89,11 @@ namespace RoguePadCam
 			{
 				if (IsActive)
 				{
-					return _view == View.Shoulder ? Texts.T("Over the shoulder", "Al hombro") : Texts.T("Third person", "Tercera persona");
+					return Shown == View.Shoulder ? Texts.T("Over the shoulder", "Al hombro") : Texts.T("Third person", "Tercera persona");
 				}
 				if (GameApi.InScene)
 				{
-					return CinematicBridge.Attached && CinematicBridge.HasTurn ? "Cinematic Camera" : null;
+					return CinematicBridge.HasTurn ? "Cinematic Camera" : _inScene ? Texts.T("Isometric", "Isométrica") : null;
 				}
 				return _allowed || GameApi.InCombat ? Texts.T("Isometric", "Isométrica") : null;
 			}
@@ -127,14 +138,16 @@ namespace RoguePadCam
 			}
 			Component rig = _rig as Component;
 			_allowed = rig != null && !combat && GameApi.Exploring(_rig) && GameApi.Character != null;
+			_inScene = rig != null && GameApi.CutsceneOnFoot;
 			if (!_allowed)
 			{
 				if (GameApi.InCutscene)
 				{
-					if (IsActive && _backFromScene && _activeTime < SettledAfter)
+					if (_backFromScene && _activeTime < SettledAfter)
 					{
 						_sceneDelay = Mathf.Min(_sceneDelay * 2f, MaxReturnDelay); // se volvió demasiado pronto
 					}
+					_backFromScene = false;
 					_inCutscene = true;
 					_returnDelay = _sceneDelay;
 				}
@@ -145,6 +158,17 @@ namespace RoguePadCam
 				}
 				_calmTime = 0f;
 				_activeTime = 0f;
+				if (_inScene && !combat && Main.Settings.SceneView == CinematicBridge.SceneShoulder && NearScene())
+				{
+					if (!_sceneShoulder)
+					{
+						_sceneShoulder = true;
+						_aimWait = 0f;
+					}
+					Activate();
+					return;
+				}
+				_sceneShoulder = false;
 				Deactivate();
 				return;
 			}
@@ -153,7 +177,7 @@ namespace RoguePadCam
 				GameApi.UseRotateMode(); // sin el R3 del juego no habría forma de salir del modo desplazar
 			}
 			_calmTime += dt;
-			if (IsActive)
+			if (_backFromScene)
 			{
 				_activeTime += dt;
 				if (_activeTime >= SettledAfter)
@@ -162,13 +186,63 @@ namespace RoguePadCam
 					_sceneDelay = SceneReturnDelay;
 				}
 			}
-			else if (_view != View.Isometric && _calmTime >= _returnDelay && !GameApi.CameraTravelling(_rig))
+			if (_calmTime < _returnDelay || GameApi.CameraTravelling(_rig))
+			{
+				return; // entre dos tramos de una escena se deja todo como está
+			}
+			if (_sceneShoulder)
+			{
+				EndSceneShoulder();
+			}
+			else if (_view != View.Isometric && !IsActive)
 			{
 				Activate();
-				_activeTime = 0f;
-				_backFromScene = _inCutscene;
-				_inCutscene = false;
+				MarkBackFromScene();
 			}
+		}
+
+		private static void MarkBackFromScene()
+		{
+			_backFromScene = _inCutscene;
+			_activeTime = 0f;
+			_inCutscene = false;
+		}
+
+		/// Acaba la escena vista al hombro: se sigue con la cámara que llevaba el jugador.
+		private static void EndSceneShoulder()
+		{
+			_sceneShoulder = false;
+			MarkBackFromScene();
+			if (_view == View.Isometric)
+			{
+				Deactivate();
+			}
+			else if (IsActive)
+			{
+				TakeControl();
+			}
+			else
+			{
+				Activate();
+			}
+		}
+
+		/// La cámara al hombro solo sirve si el personaje está donde ocurre la escena. Si no, decide la otra cámara.
+		private static bool NearScene()
+		{
+			Transform character = GameApi.Character;
+			Vector3 focus;
+			if (character == null || !character.gameObject.activeInHierarchy)
+			{
+				return false;
+			}
+			if (!GameApi.ReadRigTarget(_rig, out focus))
+			{
+				return true;
+			}
+			Vector3 away = focus - character.position;
+			// Con margen, para que no cambie de cámara una y otra vez en el límite.
+			return away.magnitude < (_sceneShoulder ? SceneFar : SceneNear);
 		}
 
 		private static void HandlePad(float dt)
@@ -185,7 +259,7 @@ namespace RoguePadCam
 			Vector2 stick = Patches.Stick;
 			bool pressed = Input.GetKey((KeyCode)Main.Settings.ToggleButton);
 			bool wasZooming = Gesture.Zooming;
-			PadAction action = Gesture.Update(pressed, _allowed, IsActive && !PadMenu.IsOpen, stick.x, stick.y, dt);
+			PadAction action = Gesture.Update(pressed, _allowed || _inScene, IsActive && !PadMenu.IsOpen, stick.x, stick.y, dt);
 			if (PadMenu.IsOpen)
 			{
 				if (action == PadAction.Tap)
@@ -201,10 +275,17 @@ namespace RoguePadCam
 			switch (action)
 			{
 				case PadAction.Tap:
-					Toggle();
+					if (_allowed)
+					{
+						Toggle();
+					}
+					else
+					{
+						NextSceneView();
+					}
 					break;
 				case PadAction.Hold:
-					if (menu != null)
+					if (menu != null && _allowed)
 					{
 						menu.Open();
 					}
@@ -215,7 +296,7 @@ namespace RoguePadCam
 			}
 			if (Gesture.Zooming)
 			{
-				if (_view == View.Shoulder)
+				if (Shown == View.Shoulder)
 				{
 					Main.Settings.ShoulderDistance = Mathf.Clamp(Main.Settings.ShoulderDistance - stick.y * 2f * dt, 1f, 3.5f);
 				}
@@ -230,8 +311,21 @@ namespace RoguePadCam
 			}
 		}
 
+		/// En plena escena, el clic cambia cómo se ven las escenas, no la cámara de exploración.
+		private static void NextSceneView()
+		{
+			CinematicBridge.NextSceneView(1);
+			_aimWait = 0f;
+			Main.SaveSettings();
+			if (PadMenu.Instance != null)
+			{
+				PadMenu.Instance.ShowLabel();
+			}
+		}
+
 		private static void Toggle()
 		{
+			_sceneShoulder = false;
 			_view = _view == View.Isometric ? View.ThirdPerson
 				: _view == View.ThirdPerson && Main.Settings.ShoulderView ? View.Shoulder : View.Isometric;
 			if (PadMenu.Instance != null)
@@ -264,18 +358,27 @@ namespace RoguePadCam
 				return;
 			}
 			CinematicBridge.TakeOver();
-			_yaw = character.eulerAngles.y;
+			_yaw = _sceneShoulder ? SceneYaw(character) : character.eulerAngles.y;
 			_pitch = Main.Settings.Pitch;
 			_distance = WantedDistance;
 			_side = WantedSide;
 			_lastPosition = character.position;
 			_lookX = 0f;
 			_lookY = 0f;
+			_sinceLook = 10f;
 			_recenter = false;
 			_hasClean = false;
 			_lensSaved = GameApi.ReadLens(_rig, out _savedFov, out _savedNear, out _savedFar);
 			IsActive = true;
 			RefreshScenery();
+			if (!_sceneShoulder)
+			{
+				TakeControl();
+			}
+		}
+
+		private static void TakeControl()
+		{
 			if (Main.Settings.DirectControl && GameApi.SetCursorMode(false))
 			{
 				_switchedCursor = true;
@@ -323,6 +426,7 @@ namespace RoguePadCam
 		public static void Shutdown()
 		{
 			_view = View.Isometric;
+			_sceneShoulder = false;
 			Deactivate();
 			PartyBar.Release();
 		}
@@ -372,7 +476,7 @@ namespace RoguePadCam
 			}
 			// Se comprueba aquí también: el modo puede haber cambiado a mitad de frame.
 			Transform character = GameApi.Character;
-			if (character == null || GameApi.InCombat || !GameApi.Exploring(instance))
+			if (character == null || GameApi.InCombat || !(GameApi.Exploring(instance) || SceneAllows))
 			{
 				Deactivate();
 				return;
@@ -381,6 +485,10 @@ namespace RoguePadCam
 			float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 			Vector3 position = character.position;
 			UpdateLook(s, character.eulerAngles.y, position, dt);
+			if (_sceneShoulder && GameApi.InCutscene)
+			{
+				AimAtScene(character, dt);
+			}
 
 			Vector3 pivot = position + Vector3.up * s.ShoulderHeight;
 			Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
@@ -397,9 +505,13 @@ namespace RoguePadCam
 
 			Transform rig = ((Component)instance).transform;
 			_cleanPosition = rig.position;
-			_cleanRotation = Quaternion.Euler(rig.eulerAngles.x, _yaw, 0f);
+			_cleanRotation = rig.rotation;
 			_hasClean = true;
-			GameApi.SetRigYaw(instance, _yaw);
+			if (!_sceneShoulder) // en una escena, el giro de la cámara del juego es del guion
+			{
+				_cleanRotation = Quaternion.Euler(rig.eulerAngles.x, _yaw, 0f);
+				GameApi.SetRigYaw(instance, _yaw);
+			}
 
 			// La cámara cuelga del rig: se mueve el rig para que ella caiga donde queremos.
 			Quaternion rigRotation = rotation * Quaternion.Inverse(_cameraRotation);
@@ -407,6 +519,35 @@ namespace RoguePadCam
 			rig.position = pivot + back * _distance - rigRotation * _cameraOffset;
 			HoldLens();
 			Scenery.Hold();
+		}
+
+		private static bool SceneAllows
+		{
+			get { return GameApi.CutsceneOnFoot && Main.Settings.SceneView == CinematicBridge.SceneShoulder; }
+		}
+
+		/// Hacia dónde mira la escena desde el personaje: a donde apunta el juego o, si es él mismo, a donde mira él.
+		private static float SceneYaw(Transform character)
+		{
+			Vector3 focus;
+			if (GameApi.ReadRigTarget(_rig, out focus))
+			{
+				float x = focus.x - character.position.x, z = focus.z - character.position.z;
+				if (x * x + z * z > 2.25f)
+				{
+					return Mathf.Atan2(x, z) * Mathf.Rad2Deg;
+				}
+			}
+			return character.eulerAngles.y;
+		}
+
+		private static void AimAtScene(Transform character, float dt)
+		{
+			_aimWait = _sinceLook < 0.1f ? 3f : _aimWait - dt;
+			if (_aimWait <= 0f)
+			{
+				_yaw = Mathf.MoveTowardsAngle(_yaw, SceneYaw(character), AimSpeed * dt);
+			}
 		}
 
 		public static void HoldLens()

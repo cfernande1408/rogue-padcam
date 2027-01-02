@@ -18,6 +18,11 @@ namespace RoguePadCam
 		public const int Everywhere = 2;
 		public const int Nowhere = 3;
 
+		// Valores de Settings.SceneView.
+		public const int SceneClose = 0;
+		public const int SceneShoulder = 1;
+		public const int SceneIsometric = 2;
+
 		private static MethodInfo _release;
 		private static bool _tried;
 		private static FieldInfo _shotTilt, _shotStart;
@@ -40,7 +45,6 @@ namespace RoguePadCam
 				}
 				switch (Main.Settings.CinematicUse)
 				{
-					case OnlyDialogues: return Texts.T("Only dialogues", "Solo diálogos");
 					case Everywhere: return Texts.T("Everywhere but third person", "Todo menos 3ª persona");
 					case Nowhere: return "No";
 					default: return Texts.T("Dialogues and scenes", "Diálogos y escenas");
@@ -53,14 +57,58 @@ namespace RoguePadCam
 		{
 			get
 			{
+				if (!Attached)
+				{
+					return false;
+				}
+				if (GameApi.InCutscene && Main.Settings.SceneView == SceneIsometric)
+				{
+					return false;
+				}
 				switch (Main.Settings.CinematicUse)
 				{
-					case OnlyDialogues: return GameApi.InScene && !GameApi.InCutscene;
 					case Everywhere: return true;
 					case Nowhere: return false;
 					default: return GameApi.InScene;
 				}
 			}
+		}
+
+		/// "Solo diálogos" (0.5.9) es ahora la vista isométrica en escenas.
+		public static int NextUse(int use, int step)
+		{
+			int[] order = { DialoguesAndScenes, Everywhere, Nowhere };
+			return order[(Mathf.Max(0, Array.IndexOf(order, use)) + step + 3) % 3];
+		}
+
+		private static bool HasClose
+		{
+			get { return Attached && Main.Settings.CinematicUse != Nowhere; }
+		}
+
+		public static string SceneStatus
+		{
+			get
+			{
+				switch (Main.Settings.SceneView)
+				{
+					case SceneShoulder: return Texts.T("Over the shoulder", "Al hombro");
+					case SceneClose: if (HasClose) return Texts.T("Cinematic (close)", "Cinematográfica (cerca)"); break;
+				}
+				return Texts.T("Isometric", "Isométrica");
+			}
+		}
+
+		/// Cerca -> al hombro -> isométrica. Sin Cinematic Camera no hay vista de cerca.
+		public static void NextSceneView(int step)
+		{
+			int now = Main.Settings.SceneView == SceneClose && !HasClose ? SceneIsometric : Main.Settings.SceneView;
+			do
+			{
+				now = (now + step + 3) % 3;
+			}
+			while (now == SceneClose && !HasClose);
+			Main.Settings.SceneView = now;
 		}
 
 		/// Se llama con una partida en marcha, cuando ya están cargados todos los mods.

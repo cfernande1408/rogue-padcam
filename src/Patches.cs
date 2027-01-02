@@ -16,9 +16,9 @@ namespace RoguePadCam
 		{
 			get
 			{
-				if (!StickHooked)
+				if (!StickHooked || GameApi.InCutscene)
 				{
-					return new Vector2(GameApi.RewiredAxis("RightStickX"), GameApi.RewiredAxis("RightStickY"));
+					return GameApi.RawRightStick();
 				}
 				return Time.frameCount - _stickFrame > 1 ? new Vector2(0f, 0f) : _stick;
 			}

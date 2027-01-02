@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (testing)
+
+- Scenes have their own camera: cinematic (close), over the shoulder or isometric. Click R3 during a scene to switch, or choose it in the menu
+- Over the shoulder in scenes looks where the action is, and the right stick still looks around. If your character is far from the scene, the other camera shows it
+- "Only dialogues" is now "Camera in scenes: Isometric"
+
 ## 0.5.9 (testing)
 
 - Choose when Cinematic Camera Controls takes the camera: dialogues and scenes, only dialogues, everywhere but third person, or never

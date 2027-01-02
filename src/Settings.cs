@@ -30,7 +30,8 @@ namespace RoguePadCam
 		public bool DirectControl = true;
 		public bool SolidWalls = true;
 		public bool CinematicEverywhere; // hasta la 0.5.8; ahora es CinematicUse
-		public int CinematicUse; // ver CinematicBridge.Uses
+		public int CinematicUse; // 0 diálogos y escenas, 2 todo menos 3ª persona, 3 nunca
+		public int SceneView; // escenas: 0 de cerca (Cinematic Camera), 1 al hombro, 2 isométrica
 		public int Language; // 0 automático, 1 inglés, 2 español
 		public bool ShoulderView = true;
 		public float ShoulderDistance = 1.8f;
@@ -53,7 +54,12 @@ namespace RoguePadCam
 				CinematicUse = CinematicBridge.Everywhere;
 			}
 			CinematicEverywhere = false;
-			Version = 5;
+			if (Version < 6 && CinematicUse == CinematicBridge.OnlyDialogues)
+			{
+				CinematicUse = CinematicBridge.DialoguesAndScenes;
+				SceneView = CinematicBridge.SceneIsometric;
+			}
+			Version = 6;
 		}
 
 		public void ClampAll()
@@ -73,7 +79,8 @@ namespace RoguePadCam
 			ShoulderDistance = Mathf.Clamp(ShoulderDistance, 1f, 3.5f);
 			ShoulderSide = Mathf.Clamp(ShoulderSide, -1f, 1f);
 			DialogueAngle = Mathf.Clamp(DialogueAngle, -12f, 56f);
-			CinematicUse = CinematicUse < 0 || CinematicUse > 3 ? 0 : CinematicUse;
+			CinematicUse = CinematicUse < 0 || CinematicUse > 3 || CinematicUse == CinematicBridge.OnlyDialogues ? 0 : CinematicUse;
+			SceneView = SceneView < 0 || SceneView > 2 ? 0 : SceneView;
 			PartyBar = PartyBar < 0 || PartyBar > 2 ? 1 : PartyBar;
 			Label = Label < 0 || Label > 2 ? 1 : Label;
 			TextScale = Mathf.Clamp(TextScale, 0.8f, 1.5f);

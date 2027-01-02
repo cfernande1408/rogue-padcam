@@ -25,7 +25,9 @@ namespace RoguePadCam
 		private static MemberInfo _ui, _isSurface, _hasDialog, _fullScreen;
 		private static MemberInfo _layerInstance, _cursorEnabled;
 		private static MethodInfo _switchCursor, _getAxis;
-		private static object _rewiredPlayer;
+		private static MemberInfo _gamePad, _gamePadPlayer;
+		private const int RightStickX = 2; // acciones del juego en Rewired
+		private const int RightStickY = 3;
 		private static readonly List<object> PlayModes = new List<object>();
 		private static readonly List<object> SceneModes = new List<object>();
 		private static object _cutsceneMode;
@@ -94,6 +96,9 @@ namespace RoguePadCam
 			_isSurface = Need(ui, "IsSurface");
 			_hasDialog = Need(ui, "HasDialog");
 			_fullScreen = Need(ui, "FullScreenUIType");
+
+			_gamePad = Need(Find("Owlcat.Runtime.UI.ConsoleTools.GamepadInput.GamePad"), "Instance");
+			_gamePadPlayer = Need(TypeOf(_gamePad), "Player");
 
 			Type layer = Find("Kingmaker.Code.UI.MVVM.View.Surface.InputLayers.SurfaceMainInputLayer");
 			RightStick = NeedMethod(layer, "OnMoveRightStick", null);
@@ -278,6 +283,24 @@ namespace RoguePadCam
 			}
 		}
 
+		/// Escena en la que se ve a los personajes: ni mapas ni pantallas completas.
+		public static bool CutsceneOnFoot
+		{
+			get
+			{
+				object ui = InCutscene ? Get(_ui, null) : null;
+				object full = ui == null ? null : Get(_fullScreen, ui);
+				return ui != null && (_isSurface == null || True(_isSurface, ui)) && (full == null || Convert.ToInt32(full) == 0);
+			}
+		}
+
+		public static bool ReadRigTarget(object rig, out Vector3 target)
+		{
+			object value = rig == null ? null : Get(_targetPosition, rig);
+			target = value is Vector3 ? (Vector3)value : Vector3.zero;
+			return value is Vector3;
+		}
+
 		/// El juego está llevando la cámara a algún sitio.
 		public static bool CameraTravelling(object rig)
 		{
@@ -442,18 +465,20 @@ namespace RoguePadCam
 			return true;
 		}
 
-		/// Plan B si no se pudo enganchar el stick derecho del juego.
-		public static float RewiredAxis(string action)
+		/// Stick derecho leído del mando directamente: en las escenas el juego no reparte los controles.
+		public static Vector2 RawRightStick()
 		{
-			if (_rewiredPlayer == null)
+			object player = Get(_gamePadPlayer, Get(_gamePad, null));
+			if (player == null)
 			{
-				Type reInput = Find("Rewired.ReInput");
-				object players = Get(Member(reInput, "players"), null);
-				MethodInfo getPlayer = players == null ? null : players.GetType().GetMethod("GetPlayer", new[] { typeof(int) });
-				_rewiredPlayer = getPlayer == null ? null : getPlayer.Invoke(players, new object[] { 0 });
-				_getAxis = _rewiredPlayer == null ? null : _rewiredPlayer.GetType().GetMethod("GetAxis", new[] { typeof(string) });
+				return new Vector2(0f, 0f);
 			}
-			return _getAxis == null ? 0f : (float)_getAxis.Invoke(_rewiredPlayer, new object[] { action });
+			if (_getAxis == null)
+			{
+				_getAxis = player.GetType().GetMethod("GetAxis", new[] { typeof(int) });
+			}
+			return _getAxis == null ? new Vector2(0f, 0f)
+				: new Vector2((float)_getAxis.Invoke(player, new object[] { RightStickX }), (float)_getAxis.Invoke(player, new object[] { RightStickY }));
 		}
 	}
 }
